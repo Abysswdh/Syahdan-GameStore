@@ -1,0 +1,453 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  Gamepad2,
+  Home,
+  Store,
+  Library,
+  Heart,
+  Receipt,
+  Users,
+  ShoppingCart,
+  ShieldCheck,
+  Search,
+  User as UserIcon,
+  LogOut,
+  X,
+  ChevronDown,
+} from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { searchGamesQuick } from "@/lib/queries/games";
+import type { GameWithDetails, User as AppUser } from "@/types/database";
+import { formatRupiah, getCoverUrl } from "@/lib/utils";
+import { useToast } from "@/components/ui/ToastProvider";
+
+interface AppShellProps {
+  user: AppUser | null;
+  isAdmin: boolean;
+  cartCount: number;
+  children: React.ReactNode;
+}
+
+export function AppShell({
+  user,
+  isAdmin,
+  cartCount,
+  children,
+}: AppShellProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { showToast } = useToast();
+
+  const isAdminRoute = pathname.startsWith("/admin");
+
+  // Search state
+  const [searchQuery, setSearchQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<GameWithDetails[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+
+  // Avatar dropdown state
+  const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
+  const avatarMenuRef = useRef<HTMLDivElement>(null);
+
+  // Debounced live search
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      const supabase = createClient();
+      const results = await searchGamesQuick(supabase, q);
+      setSuggestions(results);
+      setShowSuggestions(true);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        !searchBoxRef.current.contains(e.target as Node)
+      ) {
+        setShowSuggestions(false);
+      }
+      if (
+        avatarMenuRef.current &&
+        !avatarMenuRef.current.contains(e.target as Node)
+      ) {
+        setAvatarMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setShowSuggestions(false);
+    setMobileSearchOpen(false);
+    const q = searchQuery.trim();
+    router.push(q ? `/store?q=${encodeURIComponent(q)}` : "/store");
+  };
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      showToast("Gagal keluar: " + error.message, "error");
+      return;
+    }
+    setAvatarMenuOpen(false);
+    showToast("Berhasil keluar dari akun.", "success");
+    window.location.assign("/");
+  };
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const sidebarItems = [
+    { href: "/", label: "Beranda", icon: Home, requiresAuth: false },
+    { href: "/store", label: "Toko", icon: Store, requiresAuth: false },
+    { href: "/library", label: "Library", icon: Library, requiresAuth: true },
+    { href: "/wishlist", label: "Wishlist", icon: Heart, requiresAuth: true },
+    { href: "/orders", label: "Riwayat Pesanan", icon: Receipt, requiresAuth: true },
+    { href: "/friends", label: "Teman", icon: Users, requiresAuth: true },
+    { href: "/cart", label: "Keranjang", icon: ShoppingCart, requiresAuth: true },
+  ];
+
+  const getTargetHref = (item: { href: string; requiresAuth: boolean }) => {
+    if (item.requiresAuth && !user) {
+      return `/login?next=${encodeURIComponent(item.href)}`;
+    }
+    return item.href;
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#14141B] text-white">
+      {/* Sticky Topbar */}
+      <header className="sticky top-0 z-40 h-16 border-b border-white/[0.06] bg-[#101016]/95 backdrop-blur-md">
+        <div className="flex h-full items-center justify-between gap-3 px-4 lg:px-6">
+          {/* Left: Brand */}
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#F8B91C] rounded-lg px-1"
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F8B91C] text-[#14141B] shadow-lg shadow-[#F8B91C]/20">
+              <Gamepad2 className="h-5 w-5" />
+            </div>
+            <span className="text-base sm:text-lg font-bold tracking-tight text-white">
+              Syahdan <span className="text-[#F8B91C]">Store</span>
+            </span>
+          </Link>
+
+          {/* Center: Wide Search Bar (Desktop/Tablet) */}
+          <div
+            ref={searchBoxRef}
+            className="hidden md:block relative flex-1 max-w-xl mx-4"
+          >
+            <form onSubmit={handleSearchSubmit} className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B6B80]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari game, genre, developer..."
+                aria-label="Cari game, genre, developer"
+                className="w-full rounded-[12px] border border-white/[0.06] bg-[#1D1D27] py-2 pl-10 pr-4 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none focus:ring-1 focus:ring-[#F8B91C] transition-colors"
+              />
+            </form>
+
+            {/* Live Suggestions Dropdown */}
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#1D1D27] shadow-2xl z-50">
+                {suggestions.map((g) => {
+                  const thumb = getCoverUrl(g);
+                  return (
+                    <Link
+                      key={g.game_id}
+                      href={`/games/${g.game_id}`}
+                      onClick={() => setShowSuggestions(false)}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-[#262633] transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="h-10 w-8 rounded bg-[#101016] overflow-hidden shrink-0 flex items-center justify-center text-[10px] font-bold text-[#A1A1B5]">
+                          {thumb ? (
+                            <img
+                              src={thumb}
+                              alt={g.game_name}
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            g.game_name.slice(0, 2).toUpperCase()
+                          )}
+                        </div>
+                        <span className="truncate text-sm font-medium text-white">
+                          {g.game_name}
+                        </span>
+                      </div>
+                      <span className="text-xs font-semibold text-[#F8B91C] shrink-0">
+                        {formatRupiah(g.price)}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Actions */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {/* Mobile Search Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((p) => !p)}
+              aria-label="Buka pencarian"
+              className="md:hidden flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/[0.06] bg-[#1D1D27] text-[#A1A1B5] hover:text-white"
+            >
+              {mobileSearchOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Search className="h-4 w-4" />
+              )}
+            </button>
+
+            {user ? (
+              <>
+                <Link
+                  href="/cart"
+                  aria-label="Keranjang Belanja"
+                  className="relative flex h-9 items-center gap-1.5 rounded-[10px] border border-white/[0.06] bg-[#1D1D27] px-3 text-sm font-medium text-white hover:border-[#F8B91C]/60 transition-colors"
+                >
+                  <ShoppingCart className="h-4 w-4 text-[#F8B91C]" />
+                  {cartCount > 0 && (
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F8B91C] px-1.5 text-[11px] font-bold text-[#14141B]">
+                      {cartCount}
+                    </span>
+                  )}
+                </Link>
+
+                {/* Avatar Dropdown */}
+                <div ref={avatarMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setAvatarMenuOpen((p) => !p)}
+                    aria-expanded={avatarMenuOpen}
+                    aria-label="Menu pengguna"
+                    className="flex items-center gap-2 rounded-[10px] border border-white/[0.06] bg-[#1D1D27] py-1.5 pl-2 pr-2.5 text-sm font-medium text-white hover:border-[#F8B91C]/60 transition-colors"
+                  >
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#262633] overflow-hidden">
+                      {user.avatar_url ? (
+                        <img
+                          src={user.avatar_url}
+                          alt={user.username}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <UserIcon className="h-3.5 w-3.5 text-[#F8B91C]" />
+                      )}
+                    </div>
+                    <span className="hidden sm:inline max-w-[100px] truncate text-xs font-semibold">
+                      {user.username}
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5 text-[#A1A1B5]" />
+                  </button>
+
+                  {avatarMenuOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#1D1D27] py-1.5 shadow-2xl z-50">
+                      <Link
+                        href="/profile"
+                        onClick={() => setAvatarMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-white hover:bg-[#262633]"
+                      >
+                        <UserIcon className="h-4 w-4 text-[#A1A1B5]" />
+                        Profil
+                      </Link>
+                      <Link
+                        href="/orders"
+                        onClick={() => setAvatarMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-white hover:bg-[#262633]"
+                      >
+                        <Receipt className="h-4 w-4 text-[#A1A1B5]" />
+                        Pesanan
+                      </Link>
+                      <Link
+                        href="/wishlist"
+                        onClick={() => setAvatarMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-white hover:bg-[#262633]"
+                      >
+                        <Heart className="h-4 w-4 text-[#A1A1B5]" />
+                        Wishlist
+                      </Link>
+                      {isAdmin && (
+                        <Link
+                          href="/admin"
+                          onClick={() => setAvatarMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#F8B91C] hover:bg-[#262633]"
+                        >
+                          <ShieldCheck className="h-4 w-4" />
+                          Panel Admin
+                        </Link>
+                      )}
+                      <div className="my-1 border-t border-white/[0.06]" />
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-[#FF5C6C] hover:bg-[#262633]"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        Keluar
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/register"
+                  className="rounded-[10px] border border-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/5 transition-colors"
+                >
+                  Daftar
+                </Link>
+                <Link
+                  href="/login"
+                  className="rounded-[10px] bg-[#F8B91C] px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors"
+                >
+                  Masuk
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Mobile Expandable Search */}
+        {mobileSearchOpen && (
+          <div className="md:hidden border-b border-white/[0.06] bg-[#101016] px-4 py-3">
+            <form onSubmit={handleSearchSubmit} className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B6B80]" />
+              <input
+                type="search"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari game, genre, developer..."
+                className="w-full rounded-[12px] border border-white/[0.06] bg-[#1D1D27] py-2 pl-9 pr-4 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none"
+              />
+            </form>
+          </div>
+        )}
+      </header>
+
+      {/* Main Layout */}
+      <div className="flex flex-1">
+        {/* Left Navigation Sidebar (Player pages only) */}
+        {!isAdminRoute && (
+          <aside
+            aria-label="Navigasi Samping"
+            className="hidden md:flex flex-col justify-between sticky top-16 h-[calc(100vh-4rem)] w-[68px] lg:w-[220px] shrink-0 border-r border-white/[0.06] bg-[#101016] py-4"
+          >
+            <nav className="space-y-1 px-2.5">
+              {sidebarItems.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href);
+                const href = getTargetHref(item);
+                return (
+                  <Link
+                    key={item.href}
+                    href={href}
+                    title={item.label}
+                    className={`relative flex items-center justify-center lg:justify-start gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-[#1D1D27] text-[#F8B91C]"
+                        : "text-[#A1A1B5] hover:bg-[#1D1D27]/60 hover:text-white"
+                    }`}
+                  >
+                    {active && (
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#F8B91C]" />
+                    )}
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="hidden lg:inline truncate">
+                      {item.label}
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {isAdmin && (
+              <div className="px-2.5 pt-4 border-t border-white/[0.06]">
+                <Link
+                  href="/admin"
+                  title="Panel Admin"
+                  className="flex items-center justify-center lg:justify-start gap-3 rounded-[10px] px-3 py-2.5 text-sm font-semibold text-[#F8B91C] hover:bg-[#1D1D27] transition-colors"
+                >
+                  <ShieldCheck className="h-4 w-4 shrink-0" />
+                  <span className="hidden lg:inline">Admin</span>
+                </Link>
+              </div>
+            )}
+          </aside>
+        )}
+
+        {/* Content Area */}
+        <main className="flex-1 min-w-0 pb-20 md:pb-8">
+          <div
+            className={
+              isAdminRoute ? "w-full" : "mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8"
+            }
+          >
+            {children}
+          </div>
+        </main>
+      </div>
+
+      {/* Mobile Bottom Tab Bar (<768px) */}
+      {!isAdminRoute && (
+        <nav
+          aria-label="Navigasi Bawah"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-white/[0.06] bg-[#101016]/95 backdrop-blur-md px-2"
+        >
+          {[
+            { href: "/", label: "Beranda", icon: Home, req: false },
+            { href: "/store", label: "Toko", icon: Store, req: false },
+            { href: "/library", label: "Library", icon: Library, req: true },
+            { href: "/cart", label: "Keranjang", icon: ShoppingCart, req: true },
+            { href: "/profile", label: "Profil", icon: UserIcon, req: true },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = isActive(tab.href);
+            const href =
+              tab.req && !user
+                ? `/login?next=${encodeURIComponent(tab.href)}`
+                : tab.href;
+            return (
+              <Link
+                key={tab.href}
+                href={href}
+                className={`flex flex-col items-center justify-center gap-1 px-2 py-1 text-[10px] font-medium ${
+                  active ? "text-[#F8B91C]" : "text-[#A1A1B5]"
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                <span>{tab.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+    </div>
+  );
+}
