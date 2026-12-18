@@ -229,19 +229,30 @@ export async function searchGamesQuick(
 ): Promise<GameWithDetails[]> {
   const q = queryText.trim();
   if (!q) return [];
+
+  const { data: matchedRows } = await supabase.rpc("search_games", {
+    p_query: q,
+    p_limit: 6,
+  });
+
+  const matchedIds = (matchedRows ?? []).map(
+    (r: { game_id: number }) => r.game_id
+  );
+  if (matchedIds.length === 0) return [];
+
   const { data } = await supabase
     .from("games")
     .select(GAME_SELECT)
-    .eq("is_active", true)
-    .ilike("game_name", `%${q}%`)
-    .limit(6);
+    .in("game_id", matchedIds);
 
   if (!data) return [];
-  const ratingsMap = await fetchRatingsMap(
-    supabase,
-    data.map((g) => g.game_id)
-  );
-  return data.map((g) => mapRawGame(g, ratingsMap));
+  const ratingsMap = await fetchRatingsMap(supabase, matchedIds);
+  const byId = new Map(data.map((g) => [g.game_id, mapRawGame(g, ratingsMap)]));
+  return matchedIds
+    .map((id: number) => byId.get(id))
+    .filter((g: GameWithDetails | undefined): g is GameWithDetails =>
+      Boolean(g)
+    );
 }
 
 export interface CatalogFilters {
@@ -292,13 +303,28 @@ export async function getCatalogGames(
     }
   }
 
+  let searchGameIds: number[] | null = null;
+  if (filters.q?.trim()) {
+    const { data: matchedRows } = await supabase.rpc("search_games", {
+      p_query: filters.q.trim(),
+      p_limit: 50,
+    });
+    const matchedIds: number[] = (matchedRows ?? []).map(
+      (r: { game_id: number }) => r.game_id
+    );
+    if (matchedIds.length === 0) {
+      return { games: [] as GameWithDetails[], total: 0, page, pageSize };
+    }
+    searchGameIds = matchedIds;
+  }
+
   let query = supabase
     .from("games")
     .select(GAME_SELECT)
     .eq("is_active", true);
 
-  if (filters.q?.trim()) {
-    query = query.ilike("game_name", `%${filters.q.trim()}%`);
+  if (searchGameIds !== null) {
+    query = query.in("game_id", searchGameIds);
   }
   if (genreGameIds !== null) {
     query = query.in("game_id", genreGameIds);

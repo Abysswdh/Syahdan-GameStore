@@ -138,37 +138,25 @@ export function GamesAdminClient({
       ? values.genre_ids.map(Number)
       : [];
 
-    let gameId = editingRow?.game_id;
+    const { error } = await supabase.rpc("upsert_game_with_genres", {
+      p_game_id: editingRow ? editingRow.game_id : null,
+      p_game_name: payload.game_name,
+      p_developer_id: payload.developer_id,
+      p_publisher_id: payload.publisher_id,
+      p_price: payload.price,
+      p_release_date: payload.release_date,
+      p_description: payload.description,
+      p_is_active: payload.is_active,
+      p_genre_ids: genreIds,
+    });
 
-    if (editingRow) {
-      const { error } = await supabase
-        .from("games")
-        .update(payload)
-        .eq("game_id", editingRow.game_id);
-      if (error) {
-        showToast("Gagal memperbarui game: " + error.message, "error");
-        return;
-      }
-    } else {
-      const { data, error } = await supabase
-        .from("games")
-        .insert(payload)
-        .select("game_id")
-        .single();
-      if (error || !data) {
-        showToast("Gagal menambah game: " + (error?.message ?? ""), "error");
-        return;
-      }
-      gameId = data.game_id;
-    }
-
-    if (gameId) {
-      await supabase.from("game_genres").delete().eq("game_id", gameId);
-      if (genreIds.length > 0) {
-        await supabase.from("game_genres").insert(
-          genreIds.map((gid) => ({ game_id: gameId, genre_id: gid }))
-        );
-      }
+    if (error) {
+      showToast(
+        (editingRow ? "Gagal memperbarui game: " : "Gagal menambah game: ") +
+          error.message,
+        "error"
+      );
+      return;
     }
 
     showToast(

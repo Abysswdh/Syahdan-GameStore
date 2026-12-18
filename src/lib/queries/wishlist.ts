@@ -81,35 +81,13 @@ export async function removeWishlistItem(
 
 export async function moveWishlistToCart(
   supabase: SupabaseClient,
-  userId: number,
-  cartId: number,
+  _userId: number,
+  _cartId: number,
   gameId: number
 ): Promise<{ error: string | null }> {
-  const { data: owned } = await supabase
-    .from("library")
-    .select("game_id")
-    .eq("user_id", userId)
-    .eq("game_id", gameId)
-    .maybeSingle();
-
-  if (owned) {
-    return { error: "Game ini sudah ada di Library Anda." };
-  }
-
-  const { error: insertError } = await supabase.from("cart_items").insert({
-    cart_id: cartId,
-    game_id: gameId,
+  const { error } = await supabase.rpc("move_wishlist_to_cart", {
+    p_game_id: gameId,
   });
 
-  if (insertError && insertError.code !== "23505") {
-    return { error: insertError.message };
-  }
-
-  const { error: deleteError } = await supabase
-    .from("wishlists")
-    .delete()
-    .eq("user_id", userId)
-    .eq("game_id", gameId);
-
-  return { error: deleteError ? deleteError.message : null };
+  return { error: error ? error.message : null };
 }

@@ -2,8 +2,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
   DeveloperStatsView,
   GameRating,
-  OrderTotalView,
-  Payment,
   PlayerStatsView,
   PublisherStatsView,
   Role,
@@ -14,105 +12,81 @@ export async function getAdminDashboardData(supabase: SupabaseClient) {
   const [
     gamesCountRes,
     playersCountRes,
-    ordersRes,
-    paymentsRes,
-    orderItemsRes,
+    monthlyRes,
+    salesRes,
     ratingsRes,
     allGamesRes,
-    totalsRes,
+    reportRes,
   ] = await Promise.all([
     supabase.from("games").select("*", { count: "exact", head: true }),
     supabase.from("users").select("*", { count: "exact", head: true }),
     supabase
-      .from("orders")
-      .select("order_id, user_id, ordered_at, order_status")
-      .order("ordered_at", { ascending: false }),
-    supabase.from("payments").select("*"),
-    supabase.from("order_items").select("order_id, game_id, price_at_purchase"),
+      .from("v_monthly_revenue")
+      .select("month, amount")
+      .order("month", { ascending: true }),
+    supabase
+      .from("v_game_sales")
+      .select("game_id, sales_count, total_revenue")
+      .order("sales_count", { ascending: false })
+      .limit(5),
     supabase
       .from("v_game_ratings")
       .select("*")
+      .gt("review_count", 0)
       .order("positive_percent", { ascending: false })
       .order("review_count", { ascending: false })
       .limit(5),
-    supabase.from("games").select("game_id, game_name, price"),
-    supabase.from("v_order_totals").select("*"),
+    supabase.from("games").select("game_id, game_name"),
+    supabase
+      .from("v_admin_sales_report")
+      .select("*")
+      .order("ordered_at", { ascending: false }),
   ]);
-
-  const payments = (paymentsRes.data ?? []) as Payment[];
-  const paidPayments = payments.filter((p) => p.payment_status === "Paid");
-  const totalRevenue = paidPayments.reduce(
-    (sum, p) => sum + Number(p.amount ?? 0),
-    0
-  );
-
-  const monthlyMap = new Map<string, number>();
-  for (const p of paidPayments) {
-    const dt = p.paid_at ? new Date(p.paid_at) : null;
-    if (!dt || Number.isNaN(dt.getTime())) continue;
-    const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(
-      2,
-      "0"
-    )}`;
-    monthlyMap.set(key, (monthlyMap.get(key) ?? 0) + Number(p.amount ?? 0));
-  }
-  const monthlyRevenue = Array.from(monthlyMap.entries())
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .slice(-6)
-    .map(([month, amount]) => ({ month, amount }));
 
   const gameNameMap = new Map<number, string>();
   for (const g of allGamesRes.data ?? []) {
     gameNameMap.set(g.game_id, g.game_name);
   }
 
-  const salesMap = new Map<number, { count: number; revenue: number }>();
-  for (const item of orderItemsRes.data ?? []) {
-    const prev = salesMap.get(item.game_id) ?? { count: 0, revenue: 0 };
-    salesMap.set(item.game_id, {
-      count: prev.count + 1,
-      revenue: prev.revenue + Number(item.price_at_purchase ?? 0),
-    });
-  }
-  const topSelling = Array.from(salesMap.entries())
-    .map(([game_id, stats]) => ({
-      game_id,
-      game_name: gameNameMap.get(game_id) ?? `Game #${game_id}`,
-      sales_count: stats.count,
-      revenue: stats.revenue,
-    }))
-    .sort((a, b) => b.sales_count - a.sales_count)
-    .slice(0, 5);
+  const ordersForReport = (reportRes.data ?? []).map((o) => ({
+    order_id: Number(o.order_id),
+    user_id: Number(o.user_id),
+    ordered_at: String(o.ordered_at),
+    order_status: String(o.order_status),
+    total_amount: Number(o.total_amount ?? 0),
+    item_count: Number(o.item_count ?? 0),
+    payment_method: String(o.payment_method ?? "-"),
+    payment_status: String(o.payment_status ?? "-"),
+  }));
+
+  const totalRevenue = ordersForReport.reduce(
+    (sum, o) => sum + (o.payment_status === "Paid" ? o.total_amount : 0),
+    0
+  );
+
+  const monthlyRevenue = (monthlyRes.data ?? [])
+    .slice(-6)
+    .map((m) => ({
+      month: String(m.month),
+      amount: Number(m.amount ?? 0),
+    }));
+
+  const topSelling = (salesRes.data ?? []).map((s) => ({
+    game_id: Number(s.game_id),
+    game_name: gameNameMap.get(Number(s.game_id)) ?? `Game #${s.game_id}`,
+    sales_count: Number(s.sales_count ?? 0),
+    revenue: Number(s.total_revenue ?? 0),
+  }));
 
   const topRated = ((ratingsRes.data ?? []) as GameRating[]).map((r) => ({
     ...r,
     game_name: gameNameMap.get(r.game_id) ?? `Game #${r.game_id}`,
   }));
 
-  const totalsMap = new Map<number, OrderTotalView>();
-  for (const t of (totalsRes.data ?? []) as OrderTotalView[]) {
-    totalsMap.set(t.order_id, t);
-  }
-
-  const ordersForReport = (ordersRes.data ?? []).map((o) => {
-    const t = totalsMap.get(o.order_id);
-    const p = payments.find((pm) => pm.order_id === o.order_id);
-    return {
-      order_id: o.order_id,
-      user_id: o.user_id,
-      ordered_at: o.ordered_at,
-      order_status: o.order_status,
-      total_amount: Number(t?.total_amount ?? 0),
-      item_count: Number(t?.item_count ?? 0),
-      payment_method: p?.payment_method ?? "-",
-      payment_status: p?.payment_status ?? "-",
-    };
-  });
-
   return {
     totalGames: gamesCountRes.count ?? 0,
     totalPlayers: playersCountRes.count ?? 0,
-    totalOrders: ordersRes.data?.length ?? 0,
+    totalOrders: ordersForReport.length,
     totalRevenue,
     monthlyRevenue,
     topSelling,
