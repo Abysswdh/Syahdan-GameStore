@@ -51,9 +51,9 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Profile Summary Card */}
-      <div className="lg:col-span-5 rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-6 space-y-6">
+      <div className="lg:col-span-5 rounded-[14px] border border-[#E2E8F0] bg-white p-6 space-y-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#262633] border border-white/[0.06] overflow-hidden shrink-0">
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EFF6FF] border border-[#E2E8F0] overflow-hidden shrink-0">
             {avatarUrl ? (
               <img
                 src={avatarUrl}
@@ -61,19 +61,19 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
                 className="h-full w-full object-cover"
               />
             ) : (
-              <User className="h-10 w-10 text-[#F8B91C]" />
+              <User className="h-10 w-10 text-[#1568B8]" />
             )}
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-xl font-bold text-white">
+            <h2 className="truncate text-xl font-bold text-[#0F172A]">
               {user.username}
             </h2>
-            <p className="truncate text-sm text-[#A1A1B5]">{email || "-"}</p>
+            <p className="truncate text-sm text-[#475569]">{email || "-"}</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {(roles.length > 0 ? roles : ["player"]).map((r) => (
                 <span
                   key={r}
-                  className="inline-block rounded-full bg-[#F8B91C]/15 border border-[#F8B91C]/30 px-2.5 py-0.5 text-xs font-semibold text-[#F8B91C] uppercase"
+                  className="inline-block rounded-full bg-[#EFF6FF] border border-[#1568B8]/25 px-2.5 py-0.5 text-xs font-semibold text-[#1568B8] uppercase"
                 >
                   {r}
                 </span>
@@ -82,29 +82,29 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/[0.06]">
-          <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-4">
-            <div className="flex items-center gap-2 text-xs text-[#A1A1B5]">
-              <Gamepad2 className="h-4 w-4 text-[#F8B91C]" />
+        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[#E2E8F0]">
+          <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-4">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
+              <Gamepad2 className="h-4 w-4 text-[#1568B8]" />
               Total Game
             </div>
-            <p className="mt-1 text-2xl font-bold text-white">
+            <p className="mt-1 text-2xl font-bold text-[#0F172A]">
               {stats?.game_count ?? 0}
             </p>
           </div>
-          <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-4">
-            <div className="flex items-center gap-2 text-xs text-[#A1A1B5]">
-              <Users className="h-4 w-4 text-[#F8B91C]" />
+          <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-4">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
+              <Users className="h-4 w-4 text-[#1568B8]" />
               Total Teman
             </div>
-            <p className="mt-1 text-2xl font-bold text-white">
+            <p className="mt-1 text-2xl font-bold text-[#0F172A]">
               {stats?.friends_count ?? 0}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#A1A1B5]">
-          <Calendar className="h-4 w-4 text-[#F8B91C]" />
+        <div className="flex items-center gap-2 text-xs text-[#64748B]">
+          <Calendar className="h-4 w-4 text-[#1568B8]" />
           Bergabung sejak {formatDate(user.joined_at)}
         </div>
       </div>
@@ -112,14 +112,14 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
       {/* Edit Form */}
       <form
         onSubmit={handleSubmit}
-        className="lg:col-span-7 rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-6 space-y-5"
+        className="lg:col-span-7 rounded-[14px] border border-[#E2E8F0] bg-white p-6 space-y-5"
       >
-        <h2 className="text-lg font-bold text-white">Edit Profil</h2>
+        <h2 className="text-lg font-bold text-[#0F172A]">Edit Profil</h2>
 
         <div>
           <label
             htmlFor="profile-email"
-            className="mb-1.5 block text-xs font-medium text-[#A1A1B5]"
+            className="mb-1.5 block text-xs font-semibold text-[#475569]"
           >
             Email (tidak dapat diubah)
           </label>
@@ -128,14 +128,14 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
             type="email"
             disabled
             value={email}
-            className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B]/60 px-3.5 py-2.5 text-sm text-[#6B6B80] cursor-not-allowed"
+            className="w-full rounded-[10px] border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2.5 text-sm text-[#64748B] cursor-not-allowed"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-username"
-            className="mb-1.5 block text-xs font-medium text-[#A1A1B5]"
+            className="mb-1.5 block text-xs font-semibold text-[#0F172A]"
           >
             Username
           </label>
@@ -145,14 +145,14 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3.5 py-2.5 text-sm text-white focus:border-[#F8B91C] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20 transition-all"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-avatar"
-            className="mb-1.5 block text-xs font-medium text-[#A1A1B5]"
+            className="mb-1.5 block text-xs font-semibold text-[#0F172A]"
           >
             URL Avatar (opsional)
           </label>
@@ -162,14 +162,14 @@ export function ProfileClient({ user, email, roles, stats }: ProfileClientProps)
             value={avatarUrl}
             onChange={(e) => setAvatarUrl(e.target.value)}
             placeholder="https://contoh.com/avatar.jpg"
-            className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3.5 py-2.5 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20 transition-all"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-[10px] bg-[#F8B91C] px-5 py-2.5 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-[10px] bg-[#1568B8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors disabled:opacity-60"
         >
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" />

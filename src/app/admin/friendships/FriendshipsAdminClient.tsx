@@ -41,18 +41,18 @@ export function FriendshipsAdminClient({
         {
           key: "req",
           header: "Pengirim",
-          render: (r) => <span className="font-semibold text-white">{r.requester_name}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.requester_name}</span>,
         },
         {
           key: "addr",
           header: "Penerima",
-          render: (r) => <span className="font-semibold text-white">{r.addressee_name}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.addressee_name}</span>,
         },
         {
           key: "status",
           header: "Status",
           render: (r) => (
-            <span className="rounded-full bg-[#1b2838] border border-[#2a3f5a] px-2.5 py-0.5 text-xs font-semibold text-slate-200">
+            <span className="rounded-full bg-[#EFF6FF] border border-[#1568B8]/25 px-2.5 py-0.5 text-xs font-semibold text-[#1568B8]">
               {r.status}
             </span>
           ),

@@ -100,12 +100,12 @@ export default async function HomePage() {
       {data.genres.length > 0 && (
         <section aria-label="Jelajahi Genre" className="space-y-3.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">
               Jelajahi Genre
             </h2>
             <Link
               href="/store"
-              className="text-xs sm:text-sm font-semibold text-[#F8B91C] hover:text-[#FFC93D]"
+              className="text-xs sm:text-sm font-semibold text-[#1568B8] hover:text-[#0F5298]"
             >
               Lihat semua
             </Link>
@@ -115,7 +115,7 @@ export default async function HomePage() {
               <Link
                 key={genre.genre_id}
                 href={`/store?genre=${genre.genre_id}`}
-                className="rounded-full border border-white/[0.06] bg-[#1D1D27] px-4 py-2 text-xs sm:text-sm font-medium text-[#A1A1B5] hover:border-[#F8B91C] hover:bg-[#262633] hover:text-white transition-colors"
+                className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs sm:text-sm font-medium text-[#475569] hover:border-[#1568B8] hover:bg-[#EFF6FF] hover:text-[#1568B8] transition-colors"
               >
                 {genre.genre_name}
               </Link>

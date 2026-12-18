@@ -23,7 +23,7 @@ export function DevelopersClient({ rows }: { rows: DeveloperStatsView[] }) {
         {
           key: "name",
           header: "Nama Developer",
-          render: (r) => <span className="font-semibold text-white">{r.developer_name}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.developer_name}</span>,
         },
         { key: "count", header: "Jumlah Game", render: (r) => r.game_count },
       ]}

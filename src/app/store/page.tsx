@@ -94,10 +94,10 @@ export default async function StorePage({ searchParams }: StorePageProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-white">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
           Katalog Toko
         </h1>
-        <p className="mt-1 text-sm text-[#A1A1B5]">
+        <p className="mt-1 text-sm text-[#475569]">
           Menampilkan {catalog.games.length} dari {catalog.total} game tersedia
         </p>
       </div>
@@ -120,17 +120,17 @@ export default async function StorePage({ searchParams }: StorePageProps) {
       />
 
       {catalog.games.length === 0 ? (
-        <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-12 text-center">
-          <Gamepad2 className="mx-auto h-14 w-14 text-[#6B6B80]" />
-          <h2 className="mt-4 text-lg font-bold text-white">
+        <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-12 text-center shadow-xs">
+          <Gamepad2 className="mx-auto h-14 w-14 text-[#94A3B8]" />
+          <h2 className="mt-4 text-lg font-bold text-[#0F172A]">
             Tidak ada game yang cocok
           </h2>
-          <p className="mt-1 text-sm text-[#A1A1B5]">
+          <p className="mt-1 text-sm text-[#475569]">
             Coba ubah kata kunci pencarian atau reset filter Anda.
           </p>
           <Link
             href="/store"
-            className="mt-5 inline-block rounded-[10px] bg-[#F8B91C] px-5 py-2.5 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D]"
+            className="mt-5 inline-block rounded-[10px] bg-[#1568B8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors"
           >
             Reset filter
           </Link>
@@ -156,26 +156,26 @@ export default async function StorePage({ searchParams }: StorePageProps) {
               <Link
                 href={buildPageHref(Math.max(1, page - 1))}
                 aria-disabled={page <= 1}
-                className={`flex items-center gap-1 rounded-[10px] border border-white/[0.06] bg-[#1D1D27] px-3.5 py-2 text-sm font-medium ${
+                className={`flex items-center gap-1 rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium transition-colors ${
                   page <= 1
-                    ? "pointer-events-none opacity-40 text-[#6B6B80]"
-                    : "text-white hover:border-[#F8B91C]"
+                    ? "pointer-events-none opacity-40 text-[#94A3B8]"
+                    : "text-[#0F172A] hover:border-[#1568B8] hover:text-[#1568B8]"
                 }`}
               >
                 <ChevronLeft className="h-4 w-4" />
                 Sebelumnya
               </Link>
-              <span className="text-sm text-[#A1A1B5]">
-                Halaman <strong className="text-white">{page}</strong> dari{" "}
+              <span className="text-sm text-[#475569]">
+                Halaman <strong className="text-[#0F172A]">{page}</strong> dari{" "}
                 {totalPages}
               </span>
               <Link
                 href={buildPageHref(Math.min(totalPages, page + 1))}
                 aria-disabled={page >= totalPages}
-                className={`flex items-center gap-1 rounded-[10px] border border-white/[0.06] bg-[#1D1D27] px-3.5 py-2 text-sm font-medium ${
+                className={`flex items-center gap-1 rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium transition-colors ${
                   page >= totalPages
-                    ? "pointer-events-none opacity-40 text-[#6B6B80]"
-                    : "text-white hover:border-[#F8B91C]"
+                    ? "pointer-events-none opacity-40 text-[#94A3B8]"
+                    : "text-[#0F172A] hover:border-[#1568B8] hover:text-[#1568B8]"
                 }`}
               >
                 Berikutnya

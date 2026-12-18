@@ -83,7 +83,7 @@ export function ReviewSection({
 
   return (
     <section className="space-y-6">
-      <h2 className="text-xl font-bold text-white">
+      <h2 className="text-xl font-bold text-[#0F172A]">
         Ulasan Pemain ({initialReviews.length})
       </h2>
 
@@ -91,10 +91,10 @@ export function ReviewSection({
       {userId && isOwned && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-5 space-y-4"
+          className="rounded-[14px] border border-[#E2E8F0] bg-white p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-[#0F172A]">
               {myReview ? "Edit Ulasan Anda" : "Tulis Ulasan Anda"}
             </h3>
             {myReview && (
@@ -102,7 +102,7 @@ export function ReviewSection({
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-[#DC2626] hover:bg-red-100 transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 {deleting ? "Menghapus..." : "Hapus"}
@@ -110,14 +110,14 @@ export function ReviewSection({
             )}
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => setIsRecommended(true)}
-              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
                 isRecommended
-                  ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
-                  : "border-[#2a3f5a] bg-[#0b1220] text-slate-400 hover:text-white"
+                  ? "border-emerald-300 bg-emerald-50 text-[#059669]"
+                  : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A]"
               }`}
             >
               <ThumbsUp className="h-4 w-4" />
@@ -126,10 +126,10 @@ export function ReviewSection({
             <button
               type="button"
               onClick={() => setIsRecommended(false)}
-              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
                 !isRecommended
-                  ? "border-rose-500 bg-rose-500/20 text-rose-300"
-                  : "border-[#2a3f5a] bg-[#0b1220] text-slate-400 hover:text-white"
+                  ? "border-red-300 bg-red-50 text-[#DC2626]"
+                  : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A]"
               }`}
             >
               <ThumbsDown className="h-4 w-4" />
@@ -142,13 +142,13 @@ export function ReviewSection({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Bagikan pengalaman bermain Anda tentang game ini..."
-            className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B] p-3 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#CBD5E1] bg-white p-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20"
           />
 
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[#F8B91C] px-5 py-2 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#1568B8] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors disabled:opacity-60"
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
             {myReview ? "Simpan Perubahan" : "Kirim Ulasan"}
@@ -158,7 +158,7 @@ export function ReviewSection({
 
       {/* Review List */}
       {initialReviews.length === 0 ? (
-        <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-8 text-center text-sm text-[#A1A1B5]">
+        <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#475569]">
           Belum ada ulasan untuk game ini.
         </div>
       ) : (
@@ -166,11 +166,11 @@ export function ReviewSection({
           {initialReviews.map((review) => (
             <div
               key={review.review_id}
-              className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-5"
+              className="rounded-[14px] border border-[#E2E8F0] bg-white p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1b2838] border border-[#2a3f5a] overflow-hidden">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EFF6FF] border border-[#E2E8F0] overflow-hidden">
                     {review.author?.avatar_url ? (
                       <img
                         src={review.author.avatar_url}
@@ -178,14 +178,14 @@ export function ReviewSection({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <User className="h-4 w-4 text-slate-400" />
+                      <User className="h-4 w-4 text-[#1568B8]" />
                     )}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">
+                    <p className="text-sm font-semibold text-[#0F172A]">
                       {review.author?.username ?? "Pemain"}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#94A3B8]">
                       {formatDate(review.created_at)}
                     </p>
                   </div>
@@ -194,8 +194,8 @@ export function ReviewSection({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                     review.is_recommended
-                      ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                      : "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+                      ? "bg-emerald-50 text-[#059669] border border-emerald-200"
+                      : "bg-red-50 text-[#DC2626] border border-red-200"
                   }`}
                 >
                   {review.is_recommended ? (
@@ -211,7 +211,7 @@ export function ReviewSection({
               </div>
 
               {review.comment && (
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+                <p className="mt-3 text-sm text-[#475569] leading-relaxed whitespace-pre-line">
                   {review.comment}
                 </p>
               )}

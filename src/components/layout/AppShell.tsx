@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Gamepad2,
   Home,
   Store,
   Library,
@@ -24,6 +23,9 @@ import { searchGamesQuick } from "@/lib/queries/games";
 import type { GameWithDetails, User as AppUser } from "@/types/database";
 import { formatRupiah, getCoverUrl } from "@/lib/utils";
 import { useToast } from "@/components/ui/ToastProvider";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { AuthModal } from "@/components/auth/AuthModal";
+import type { AuthMode } from "@/components/auth/AuthCard";
 
 interface AppShellProps {
   user: AppUser | null;
@@ -43,6 +45,14 @@ export function AppShell({
   const { showToast } = useToast();
 
   const isAdminRoute = pathname.startsWith("/admin");
+  const isAuthRoute = pathname === "/login" || pathname === "/register";
+  const hidePlayerNav = isAdminRoute || isAuthRoute;
+
+  // Auth modal state (blurred popup when logged out)
+  const [authModal, setAuthModal] = useState<{
+    mode: AuthMode;
+    redirectTo: string;
+  } | null>(null);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState("");
@@ -126,29 +136,27 @@ export function AppShell({
     { href: "/cart", label: "Keranjang", icon: ShoppingCart, requiresAuth: true },
   ];
 
-  const getTargetHref = (item: { href: string; requiresAuth: boolean }) => {
+  const handleProtectedClick = (
+    e: React.MouseEvent,
+    item: { href: string; requiresAuth: boolean }
+  ) => {
     if (item.requiresAuth && !user) {
-      return `/login?next=${encodeURIComponent(item.href)}`;
+      e.preventDefault();
+      setAuthModal({ mode: "login", redirectTo: item.href });
     }
-    return item.href;
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#14141B] text-white">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       {/* Sticky Topbar */}
-      <header className="sticky top-0 z-40 h-16 border-b border-white/[0.06] bg-[#101016]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-16 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
         <div className="flex h-full items-center justify-between gap-3 px-4 lg:px-6">
           {/* Left: Brand */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#F8B91C] rounded-lg px-1"
+            className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-[#1568B8] rounded-lg px-1 py-0.5"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F8B91C] text-[#14141B] shadow-lg shadow-[#F8B91C]/20">
-              <Gamepad2 className="h-5 w-5" />
-            </div>
-            <span className="text-base sm:text-lg font-bold tracking-tight text-white">
-              Syahdan <span className="text-[#F8B91C]">Store</span>
-            </span>
+            <BrandLogo variant="horizontal" heightClass="h-10 sm:h-11" />
           </Link>
 
           {/* Center: Wide Search Bar (Desktop/Tablet) */}
@@ -157,7 +165,7 @@ export function AppShell({
             className="hidden md:block relative flex-1 max-w-xl mx-4"
           >
             <form onSubmit={handleSearchSubmit} className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B6B80]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#94A3B8]" />
               <input
                 type="search"
                 value={searchQuery}
@@ -165,13 +173,13 @@ export function AppShell({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari game, genre, developer..."
                 aria-label="Cari game, genre, developer"
-                className="w-full rounded-[12px] border border-white/[0.06] bg-[#1D1D27] py-2 pl-10 pr-4 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none focus:ring-1 focus:ring-[#F8B91C] transition-colors"
+                className="w-full rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] py-2 pl-10 pr-4 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:bg-white focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20 transition-all"
               />
             </form>
 
             {/* Live Suggestions Dropdown */}
             {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#1D1D27] shadow-2xl z-50">
+              <div className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white shadow-xl shadow-slate-900/10 z-50">
                 {suggestions.map((g) => {
                   const thumb = getCoverUrl(g);
                   return (
@@ -179,10 +187,10 @@ export function AppShell({
                       key={g.game_id}
                       href={`/games/${g.game_id}`}
                       onClick={() => setShowSuggestions(false)}
-                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-[#262633] transition-colors"
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-[#F1F5F9] transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-10 w-8 rounded bg-[#101016] overflow-hidden shrink-0 flex items-center justify-center text-[10px] font-bold text-[#A1A1B5]">
+                        <div className="h-10 w-8 rounded bg-[#F1F5F9] border border-[#E2E8F0] overflow-hidden shrink-0 flex items-center justify-center text-[10px] font-bold text-[#475569]">
                           {thumb ? (
                             <img
                               src={thumb}
@@ -194,11 +202,11 @@ export function AppShell({
                             g.game_name.slice(0, 2).toUpperCase()
                           )}
                         </div>
-                        <span className="truncate text-sm font-medium text-white">
+                        <span className="truncate text-sm font-medium text-[#0F172A]">
                           {g.game_name}
                         </span>
                       </div>
-                      <span className="text-xs font-semibold text-[#F8B91C] shrink-0">
+                      <span className="text-xs font-semibold text-[#1568B8] shrink-0">
                         {formatRupiah(g.price)}
                       </span>
                     </Link>
@@ -215,7 +223,7 @@ export function AppShell({
               type="button"
               onClick={() => setMobileSearchOpen((p) => !p)}
               aria-label="Buka pencarian"
-              className="md:hidden flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/[0.06] bg-[#1D1D27] text-[#A1A1B5] hover:text-white"
+              className="md:hidden flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60 transition-colors"
             >
               {mobileSearchOpen ? (
                 <X className="h-4 w-4" />
@@ -229,11 +237,11 @@ export function AppShell({
                 <Link
                   href="/cart"
                   aria-label="Keranjang Belanja"
-                  className="relative flex h-9 items-center gap-1.5 rounded-[10px] border border-white/[0.06] bg-[#1D1D27] px-3 text-sm font-medium text-white hover:border-[#F8B91C]/60 transition-colors"
+                  className="relative flex h-9 items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-3 text-sm font-medium text-[#0F172A] hover:border-[#1568B8]/50 hover:bg-[#EFF6FF]/50 transition-colors"
                 >
-                  <ShoppingCart className="h-4 w-4 text-[#F8B91C]" />
+                  <ShoppingCart className="h-4 w-4 text-[#1568B8]" />
                   {cartCount > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F8B91C] px-1.5 text-[11px] font-bold text-[#14141B]">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1568B8] px-1.5 text-[11px] font-bold text-white">
                       {cartCount}
                     </span>
                   )}
@@ -246,9 +254,9 @@ export function AppShell({
                     onClick={() => setAvatarMenuOpen((p) => !p)}
                     aria-expanded={avatarMenuOpen}
                     aria-label="Menu pengguna"
-                    className="flex items-center gap-2 rounded-[10px] border border-white/[0.06] bg-[#1D1D27] py-1.5 pl-2 pr-2.5 text-sm font-medium text-white hover:border-[#F8B91C]/60 transition-colors"
+                    className="flex items-center gap-2 rounded-[10px] border border-[#E2E8F0] bg-white py-1.5 pl-2 pr-2.5 text-sm font-medium text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] transition-colors"
                   >
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#262633] overflow-hidden">
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF6FF] overflow-hidden">
                       {user.avatar_url ? (
                         <img
                           src={user.avatar_url}
@@ -256,56 +264,56 @@ export function AppShell({
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <UserIcon className="h-3.5 w-3.5 text-[#F8B91C]" />
+                        <UserIcon className="h-3.5 w-3.5 text-[#1568B8]" />
                       )}
                     </div>
-                    <span className="hidden sm:inline max-w-[100px] truncate text-xs font-semibold">
+                    <span className="hidden sm:inline max-w-[100px] truncate text-xs font-semibold text-[#0F172A]">
                       {user.username}
                     </span>
-                    <ChevronDown className="h-3.5 w-3.5 text-[#A1A1B5]" />
+                    <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />
                   </button>
 
                   {avatarMenuOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#1D1D27] py-1.5 shadow-2xl z-50">
+                    <div className="absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white py-1.5 shadow-xl shadow-slate-900/10 z-50">
                       <Link
                         href="/profile"
                         onClick={() => setAvatarMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-white hover:bg-[#262633]"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
                       >
-                        <UserIcon className="h-4 w-4 text-[#A1A1B5]" />
+                        <UserIcon className="h-4 w-4 text-[#64748B]" />
                         Profil
                       </Link>
                       <Link
                         href="/orders"
                         onClick={() => setAvatarMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-white hover:bg-[#262633]"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
                       >
-                        <Receipt className="h-4 w-4 text-[#A1A1B5]" />
+                        <Receipt className="h-4 w-4 text-[#64748B]" />
                         Pesanan
                       </Link>
                       <Link
                         href="/wishlist"
                         onClick={() => setAvatarMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-white hover:bg-[#262633]"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
                       >
-                        <Heart className="h-4 w-4 text-[#A1A1B5]" />
+                        <Heart className="h-4 w-4 text-[#64748B]" />
                         Wishlist
                       </Link>
                       {isAdmin && (
                         <Link
                           href="/admin"
                           onClick={() => setAvatarMenuOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#F8B91C] hover:bg-[#262633]"
+                          className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#1568B8] hover:bg-[#EFF6FF] transition-colors"
                         >
                           <ShieldCheck className="h-4 w-4" />
                           Panel Admin
                         </Link>
                       )}
-                      <div className="my-1 border-t border-white/[0.06]" />
+                      <div className="my-1 border-t border-[#E2E8F0]" />
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-[#FF5C6C] hover:bg-[#262633]"
+                        className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm font-medium text-[#DC2626] hover:bg-red-50 transition-colors"
                       >
                         <LogOut className="h-4 w-4" />
                         Keluar
@@ -314,37 +322,49 @@ export function AppShell({
                   )}
                 </div>
               </>
-            ) : (
+            ) : !isAuthRoute ? (
               <div className="flex items-center gap-2">
-                <Link
-                  href="/register"
-                  className="rounded-[10px] border border-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/5 transition-colors"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAuthModal({
+                      mode: "register",
+                      redirectTo: pathname || "/",
+                    })
+                  }
+                  className="rounded-[10px] border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
                 >
                   Daftar
-                </Link>
-                <Link
-                  href="/login"
-                  className="rounded-[10px] bg-[#F8B91C] px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors"
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAuthModal({
+                      mode: "login",
+                      redirectTo: pathname || "/",
+                    })
+                  }
+                  className="rounded-[10px] bg-[#1568B8] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors shadow-xs"
                 >
                   Masuk
-                </Link>
+                </button>
               </div>
-            )}
+            ) : null}
           </div>
         </div>
 
         {/* Mobile Expandable Search */}
         {mobileSearchOpen && (
-          <div className="md:hidden border-b border-white/[0.06] bg-[#101016] px-4 py-3">
+          <div className="md:hidden border-b border-[#E2E8F0] bg-white px-4 py-3">
             <form onSubmit={handleSearchSubmit} className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B6B80]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#94A3B8]" />
               <input
                 type="search"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari game, genre, developer..."
-                className="w-full rounded-[12px] border border-white/[0.06] bg-[#1D1D27] py-2 pl-9 pr-4 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none"
+                className="w-full rounded-[12px] border border-[#E2E8F0] bg-[#F1F5F9] py-2 pl-9 pr-4 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:bg-white focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20"
               />
             </form>
           </div>
@@ -353,32 +373,40 @@ export function AppShell({
 
       {/* Main Layout */}
       <div className="flex flex-1">
-        {/* Left Navigation Sidebar (Player pages only) */}
-        {!isAdminRoute && (
+        {/* Left Navigation Sidebar (Player pages only, hidden on admin & standalone auth routes) */}
+        {!hidePlayerNav && (
           <aside
             aria-label="Navigasi Samping"
-            className="hidden md:flex flex-col justify-between sticky top-16 h-[calc(100vh-4rem)] w-[68px] lg:w-[220px] shrink-0 border-r border-white/[0.06] bg-[#101016] py-4"
+            className="hidden md:flex flex-col justify-between sticky top-16 h-[calc(100vh-4rem)] w-[68px] lg:w-[228px] shrink-0 border-r border-[#E2E8F0] bg-white py-4"
           >
             <nav className="space-y-1 px-2.5">
               {sidebarItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
-                const href = getTargetHref(item);
+                const href =
+                  item.requiresAuth && !user
+                    ? `/login?next=${encodeURIComponent(item.href)}`
+                    : item.href;
                 return (
                   <Link
                     key={item.href}
                     href={href}
+                    onClick={(e) => handleProtectedClick(e, item)}
                     title={item.label}
-                    className={`relative flex items-center justify-center lg:justify-start gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                    className={`relative flex items-center justify-center lg:justify-start gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors ${
                       active
-                        ? "bg-[#1D1D27] text-[#F8B91C]"
-                        : "text-[#A1A1B5] hover:bg-[#1D1D27]/60 hover:text-white"
+                        ? "bg-[#EFF6FF] font-semibold text-[#1568B8]"
+                        : "font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                     }`}
                   >
                     {active && (
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#F8B91C]" />
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#1568B8]" />
                     )}
-                    <Icon className="h-4 w-4 shrink-0" />
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        active ? "text-[#1568B8]" : "text-[#64748B]"
+                      }`}
+                    />
                     <span className="hidden lg:inline truncate">
                       {item.label}
                     </span>
@@ -388,11 +416,11 @@ export function AppShell({
             </nav>
 
             {isAdmin && (
-              <div className="px-2.5 pt-4 border-t border-white/[0.06]">
+              <div className="px-2.5 pt-4 border-t border-[#E2E8F0]">
                 <Link
                   href="/admin"
                   title="Panel Admin"
-                  className="flex items-center justify-center lg:justify-start gap-3 rounded-[10px] px-3 py-2.5 text-sm font-semibold text-[#F8B91C] hover:bg-[#1D1D27] transition-colors"
+                  className="flex items-center justify-center lg:justify-start gap-3 rounded-[10px] px-3 py-2.5 text-sm font-semibold text-[#1568B8] hover:bg-[#EFF6FF] transition-colors"
                 >
                   <ShieldCheck className="h-4 w-4 shrink-0" />
                   <span className="hidden lg:inline">Admin</span>
@@ -406,7 +434,9 @@ export function AppShell({
         <main className="flex-1 min-w-0 pb-20 md:pb-8">
           <div
             className={
-              isAdminRoute ? "w-full" : "mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8"
+              isAdminRoute
+                ? "w-full"
+                : "mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8"
             }
           >
             {children}
@@ -415,30 +445,33 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar (<768px) */}
-      {!isAdminRoute && (
+      {!hidePlayerNav && (
         <nav
           aria-label="Navigasi Bawah"
-          className="md:hidden fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-white/[0.06] bg-[#101016]/95 backdrop-blur-md px-2"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-[#E2E8F0] bg-white/95 backdrop-blur-md px-2"
         >
           {[
-            { href: "/", label: "Beranda", icon: Home, req: false },
-            { href: "/store", label: "Toko", icon: Store, req: false },
-            { href: "/library", label: "Library", icon: Library, req: true },
-            { href: "/cart", label: "Keranjang", icon: ShoppingCart, req: true },
-            { href: "/profile", label: "Profil", icon: UserIcon, req: true },
+            { href: "/", label: "Beranda", icon: Home, requiresAuth: false },
+            { href: "/store", label: "Toko", icon: Store, requiresAuth: false },
+            { href: "/library", label: "Library", icon: Library, requiresAuth: true },
+            { href: "/cart", label: "Keranjang", icon: ShoppingCart, requiresAuth: true },
+            { href: "/profile", label: "Profil", icon: UserIcon, requiresAuth: true },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = isActive(tab.href);
             const href =
-              tab.req && !user
+              tab.requiresAuth && !user
                 ? `/login?next=${encodeURIComponent(tab.href)}`
                 : tab.href;
             return (
               <Link
                 key={tab.href}
                 href={href}
-                className={`flex flex-col items-center justify-center gap-1 px-2 py-1 text-[10px] font-medium ${
-                  active ? "text-[#F8B91C]" : "text-[#A1A1B5]"
+                onClick={(e) => handleProtectedClick(e, tab)}
+                className={`flex flex-col items-center justify-center gap-1 px-2 py-1 text-[10px] ${
+                  active
+                    ? "font-semibold text-[#1568B8]"
+                    : "font-medium text-[#64748B]"
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -447,6 +480,20 @@ export function AppShell({
             );
           })}
         </nav>
+      )}
+
+      {/* Frosted-blur Auth Modal Popup */}
+      {authModal && !user && (
+        <AuthModal
+          mode={authModal.mode}
+          redirectTo={authModal.redirectTo}
+          onClose={() => setAuthModal(null)}
+          onSwitchMode={(nextMode) =>
+            setAuthModal((prev) =>
+              prev ? { ...prev, mode: nextMode } : { mode: nextMode, redirectTo: "/" }
+            )
+          }
+        />
       )}
     </div>
   );

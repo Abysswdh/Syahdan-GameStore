@@ -1,25 +1,66 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: "Google Sans Flex", Inter, system-ui, -apple-system, sans-serif;
+  --color-app: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-brand-cyan: var(--accent-blue);
+  --color-brand-soft: var(--primary-soft);
+  --color-warm: var(--accent-warm);
+}
+
 :root {
-  --bg-app: #14141b;
-  --bg-sidebar: #101016;
-  --bg-surface: #1d1d27;
-  --bg-elevated: #262633;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --accent: #f8b91c;
-  --accent-hover: #ffc93d;
-  --text-on-accent: #14141b;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1b5;
-  --text-muted: #6b6b80;
-  --success: #3ddc97;
-  --danger: #ff5c6c;
+  --bg-app: #f8fafc;
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-elevated: #f3f4f6;
+  --bg-promo: #f4f7fb;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --primary: #1568b8;
+  --primary-hover: #0f5298;
+  --accent-blue: #0090d1;
+  --primary-soft: #eff6ff;
+  --accent-warm: #f3931b;
+
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+}
+
+html {
+  font-family: "Google Sans Flex", Inter, system-ui, -apple-system, sans-serif;
+  color-scheme: light;
 }
 
 body {
   background-color: var(--bg-app);
   color: var(--text-primary);
-  font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
+  font-family: "Google Sans Flex", Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -31,23 +72,39 @@ body {
   scrollbar-width: none;
 }
 
-/* Custom subtle dark scrollbar */
+/* Custom subtle light scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #101016;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262633;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f8b91c;
+  background: #1568b8;
+}
+
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

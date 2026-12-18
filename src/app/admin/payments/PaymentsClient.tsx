@@ -33,7 +33,7 @@ export function PaymentsClient({ rows }: { rows: Payment[] }) {
           key: "amount",
           header: "Jumlah",
           render: (r) => (
-            <span className="font-semibold text-[#66c0f4]">
+            <span className="font-semibold text-[#1568B8]">
               {formatRupiahAlways(r.amount)}
             </span>
           ),
@@ -42,7 +42,7 @@ export function PaymentsClient({ rows }: { rows: Payment[] }) {
           key: "status",
           header: "Status",
           render: (r) => (
-            <span className="rounded-full bg-[#1b2838] border border-[#2a3f5a] px-2.5 py-0.5 text-xs font-semibold text-slate-200">
+            <span className="rounded-full bg-[#EFF6FF] border border-[#1568B8]/25 px-2.5 py-0.5 text-xs font-semibold text-[#1568B8]">
               {r.payment_status}
             </span>
           ),
@@ -51,7 +51,7 @@ export function PaymentsClient({ rows }: { rows: Payment[] }) {
           key: "ref",
           header: "Referensi",
           render: (r) => (
-            <span className="font-mono text-xs text-slate-400">
+            <span className="font-mono text-xs text-[#64748B]">
               {r.transaction_reference || "-"}
             </span>
           ),

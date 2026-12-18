@@ -11,17 +11,17 @@ export const dynamic = "force-dynamic";
 function getStatusBadge(status: string) {
   switch (status) {
     case "Completed":
-      return "bg-[#3DDC97]/15 text-[#3DDC97] border-[#3DDC97]/30";
+      return "bg-emerald-50 text-[#059669] border-emerald-200";
     case "Paid":
-      return "bg-sky-500/15 text-sky-400 border-sky-500/30";
+      return "bg-[#EFF6FF] text-[#1568B8] border-[#1568B8]/25";
     case "Pending":
-      return "bg-[#F8B91C]/15 text-[#F8B91C] border-[#F8B91C]/30";
+      return "bg-amber-50 text-[#B45309] border-amber-200";
     case "Cancelled":
     case "Failed":
     case "Refunded":
-      return "bg-[#FF5C6C]/15 text-[#FF5C6C] border-[#FF5C6C]/30";
+      return "bg-red-50 text-[#DC2626] border-red-200";
     default:
-      return "bg-white/10 text-[#A1A1B5] border-white/10";
+      return "bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]";
   }
 }
 
@@ -37,26 +37,26 @@ export default async function OrdersPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-white">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
           Riwayat Pesanan
         </h1>
-        <p className="mt-1 text-sm text-[#A1A1B5]">
+        <p className="mt-1 text-sm text-[#475569]">
           Daftar transaksi pembelian game Anda
         </p>
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-12 text-center">
-          <Receipt className="mx-auto h-14 w-14 text-[#6B6B80]" />
-          <h2 className="mt-4 text-xl font-bold text-white">
+        <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-12 text-center shadow-xs">
+          <Receipt className="mx-auto h-14 w-14 text-[#94A3B8]" />
+          <h2 className="mt-4 text-xl font-bold text-[#0F172A]">
             Belum Ada Pesanan
           </h2>
-          <p className="mt-1 text-sm text-[#A1A1B5]">
+          <p className="mt-1 text-sm text-[#475569]">
             Riwayat pembelian game Anda akan muncul di sini.
           </p>
           <Link
             href="/store"
-            className="mt-6 inline-block rounded-[10px] bg-[#F8B91C] px-6 py-2.5 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors"
+            className="mt-6 inline-block rounded-[10px] bg-[#1568B8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors"
           >
             Mulai Belanja
           </Link>
@@ -67,11 +67,11 @@ export default async function OrdersPage() {
             <Link
               key={order.order_id}
               href={`/orders/${order.order_id}`}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-5 hover:border-[#F8B91C]/60 hover:bg-[#262633] transition-colors"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[14px] border border-[#E2E8F0] bg-white p-5 hover:border-[#1568B8]/50 hover:shadow-xs transition-all"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-base font-bold text-white">
+                  <span className="text-base font-bold text-[#0F172A]">
                     Pesanan #{order.order_id}
                   </span>
                   <span
@@ -82,17 +82,17 @@ export default async function OrdersPage() {
                     {order.order_status}
                   </span>
                 </div>
-                <p className="text-xs text-[#A1A1B5]">
+                <p className="text-xs text-[#475569]">
                   {formatDateTime(order.ordered_at)} &middot; {order.item_count} item
                   {order.payment ? ` · ${order.payment.payment_method}` : ""}
                 </p>
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-4">
-                <span className="text-lg font-bold text-[#F8B91C]">
+                <span className="text-lg font-bold text-[#1568B8]">
                   {formatRupiahAlways(order.total_amount)}
                 </span>
-                <ArrowRight className="h-4 w-4 text-[#A1A1B5]" />
+                <ArrowRight className="h-4 w-4 text-[#94A3B8]" />
               </div>
             </Link>
           ))}

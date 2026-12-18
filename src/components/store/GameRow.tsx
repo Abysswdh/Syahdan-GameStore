@@ -37,13 +37,13 @@ export function GameRow({
   return (
     <section aria-label={title} className="group/row relative space-y-3.5">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">
           {title}
         </h2>
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-xs sm:text-sm font-semibold text-[#F8B91C] hover:text-[#FFC93D] transition-colors focus:outline-none focus:ring-2 focus:ring-[#F8B91C] rounded px-1"
+            className="text-xs sm:text-sm font-semibold text-[#1568B8] hover:text-[#0F5298] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1568B8] rounded px-1"
           >
             Lihat semua
           </Link>
@@ -56,7 +56,7 @@ export function GameRow({
           type="button"
           onClick={() => scrollByAmount("left")}
           aria-label={`Gulir ${title} ke kiri`}
-          className="hidden lg:flex absolute -left-3 top-1/2 z-10 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#14141B]/90 text-white shadow-xl opacity-0 group-hover/row:opacity-100 hover:border-[#F8B91C] hover:text-[#F8B91C] transition-all"
+          className="hidden lg:flex absolute -left-3 top-1/2 z-10 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/95 text-[#0F172A] shadow-md opacity-0 group-hover/row:opacity-100 hover:border-[#1568B8] hover:text-[#1568B8] transition-all"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -83,7 +83,7 @@ export function GameRow({
           type="button"
           onClick={() => scrollByAmount("right")}
           aria-label={`Gulir ${title} ke kanan`}
-          className="hidden lg:flex absolute -right-3 top-1/2 z-10 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#14141B]/90 text-white shadow-xl opacity-0 group-hover/row:opacity-100 hover:border-[#F8B91C] hover:text-[#F8B91C] transition-all"
+          className="hidden lg:flex absolute -right-3 top-1/2 z-10 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/95 text-[#0F172A] shadow-md opacity-0 group-hover/row:opacity-100 hover:border-[#1568B8] hover:text-[#1568B8] transition-all"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

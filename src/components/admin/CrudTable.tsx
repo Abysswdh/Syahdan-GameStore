@@ -153,9 +153,11 @@ export function CrudTable<T>({
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">{title}</h1>
+          <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
+            {title}
+          </h1>
           {description && (
-            <p className="mt-1 text-sm text-[#A1A1B5]">{description}</p>
+            <p className="mt-1 text-sm text-[#475569]">{description}</p>
           )}
         </div>
 
@@ -163,7 +165,7 @@ export function CrudTable<T>({
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[#F8B91C] px-4 py-2 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors self-start sm:self-auto"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#1568B8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors self-start sm:self-auto"
           >
             <Plus className="h-4 w-4" />
             {createLabel}
@@ -172,7 +174,7 @@ export function CrudTable<T>({
       </div>
 
       <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6B6B80]" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#94A3B8]" />
         <input
           type="search"
           value={search}
@@ -182,13 +184,13 @@ export function CrudTable<T>({
           }}
           placeholder="Cari data..."
           aria-label="Cari data tabel"
-          className="w-full rounded-[12px] border border-white/[0.06] bg-[#1D1D27] py-2 pl-10 pr-4 text-sm text-white placeholder-[#6B6B80] focus:border-[#F8B91C] focus:outline-none"
+          className="w-full rounded-[12px] border border-[#E2E8F0] bg-white py-2 pl-10 pr-4 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20"
         />
       </div>
 
-      <div className="overflow-x-auto rounded-[14px] border border-white/[0.06] bg-[#1D1D27]">
+      <div className="overflow-x-auto rounded-[14px] border border-[#E2E8F0] bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="sticky top-0 border-b border-white/[0.06] bg-[#101016] text-xs uppercase text-[#A1A1B5]">
+          <thead className="sticky top-0 border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase text-[#475569]">
             <tr>
               {columns.map((col) => (
                 <th key={col.key} className="px-4 py-3 font-semibold">
@@ -200,7 +202,7 @@ export function CrudTable<T>({
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04]">
+          <tbody className="divide-y divide-[#E2E8F0]">
             {paginated.length === 0 ? (
               <tr>
                 <td
@@ -208,7 +210,7 @@ export function CrudTable<T>({
                     columns.length +
                     (canEdit || canDelete || extraActions ? 1 : 0)
                   }
-                  className="px-4 py-8 text-center text-[#A1A1B5]"
+                  className="px-4 py-8 text-center text-[#475569]"
                 >
                   Tidak ada data ditemukan.
                 </td>
@@ -217,10 +219,10 @@ export function CrudTable<T>({
               paginated.map((row) => (
                 <tr
                   key={getRowKey(row)}
-                  className="even:bg-white/[0.015] hover:bg-[#262633] transition-colors"
+                  className="even:bg-[#F8FAFC]/60 hover:bg-[#EFF6FF]/40 transition-colors"
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className="px-4 py-3 text-white">
+                    <td key={col.key} className="px-4 py-3 text-[#0F172A]">
                       {col.render(row)}
                     </td>
                   ))}
@@ -233,7 +235,7 @@ export function CrudTable<T>({
                             type="button"
                             onClick={() => openEdit(row)}
                             aria-label="Edit"
-                            className="rounded-[8px] border border-white/10 bg-[#14141B] p-1.5 text-[#A1A1B5] hover:border-[#F8B91C] hover:text-[#F8B91C]"
+                            className="rounded-[8px] border border-[#E2E8F0] bg-white p-1.5 text-[#475569] hover:border-[#1568B8] hover:text-[#1568B8] transition-colors"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -243,7 +245,7 @@ export function CrudTable<T>({
                             type="button"
                             onClick={() => setDeletingRow(row)}
                             aria-label="Hapus"
-                            className="rounded-[8px] border border-[#FF5C6C]/30 bg-[#FF5C6C]/10 p-1.5 text-[#FF5C6C] hover:bg-[#FF5C6C]/20"
+                            className="rounded-[8px] border border-red-200 bg-red-50 p-1.5 text-[#DC2626] hover:bg-red-100 transition-colors"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -259,7 +261,7 @@ export function CrudTable<T>({
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm text-[#A1A1B5]">
+        <div className="flex items-center justify-between text-sm text-[#475569]">
           <span>
             Menampilkan {paginated.length} dari {filtered.length} data
           </span>
@@ -268,18 +270,18 @@ export function CrudTable<T>({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-[8px] border border-white/[0.06] bg-[#1D1D27] p-1.5 text-white disabled:opacity-40"
+              className="rounded-[8px] border border-[#E2E8F0] bg-white p-1.5 text-[#0F172A] hover:border-[#1568B8] disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span>
+            <span className="font-medium text-[#0F172A]">
               {safePage} / {totalPages}
             </span>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-[8px] border border-white/[0.06] bg-[#1D1D27] p-1.5 text-white disabled:opacity-40"
+              className="rounded-[8px] border border-[#E2E8F0] bg-white p-1.5 text-[#0F172A] hover:border-[#1568B8] disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -291,18 +293,18 @@ export function CrudTable<T>({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#1D1D27] p-6 shadow-2xl">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="text-lg font-bold text-[#0F172A]">
                 {editingRow ? "Edit Data" : createLabel}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Tutup modal"
-                className="text-[#A1A1B5] hover:text-white"
+                className="text-[#94A3B8] hover:text-[#0F172A]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -317,7 +319,7 @@ export function CrudTable<T>({
                   return (
                     <label
                       key={field.name}
-                      className="flex items-center gap-2.5 text-sm text-white cursor-pointer"
+                      className="flex items-center gap-2.5 text-sm font-medium text-[#0F172A] cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -329,7 +331,7 @@ export function CrudTable<T>({
                             [field.name]: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 rounded border-white/20 bg-[#14141B] accent-[#F8B91C]"
+                        className="h-4 w-4 rounded border-[#CBD5E1] accent-[#1568B8]"
                       />
                       {field.label}
                     </label>
@@ -340,10 +342,10 @@ export function CrudTable<T>({
                   const selected = Array.isArray(val) ? val : [];
                   return (
                     <div key={field.name}>
-                      <p className="mb-1.5 text-xs font-medium text-[#A1A1B5]">
+                      <p className="mb-1.5 text-xs font-semibold text-[#475569]">
                         {field.label}
                       </p>
-                      <div className="flex flex-wrap gap-2 rounded-[10px] border border-white/[0.06] bg-[#14141B] p-3 max-h-40 overflow-y-auto">
+                      <div className="flex flex-wrap gap-2 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 max-h-40 overflow-y-auto">
                         {(field.options ?? []).map((opt) => {
                           const isChecked = selected.includes(opt.value);
                           return (
@@ -355,8 +357,8 @@ export function CrudTable<T>({
                               }
                               className={`rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
                                 isChecked
-                                  ? "border-[#F8B91C] bg-[#F8B91C]/20 text-[#F8B91C]"
-                                  : "border-white/[0.06] bg-[#1D1D27] text-[#A1A1B5] hover:text-white"
+                                  ? "border-[#1568B8] bg-[#EFF6FF] text-[#1568B8] font-semibold"
+                                  : "border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0F172A]"
                               }`}
                             >
                               {opt.label}
@@ -370,7 +372,7 @@ export function CrudTable<T>({
 
                 return (
                   <div key={field.name}>
-                    <label className="mb-1 block text-xs font-medium text-[#A1A1B5]">
+                    <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
                       {field.label}
                     </label>
                     {field.type === "textarea" ? (
@@ -386,7 +388,7 @@ export function CrudTable<T>({
                             [field.name]: e.target.value,
                           }))
                         }
-                        className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3 py-2 text-sm text-white focus:border-[#F8B91C] focus:outline-none disabled:opacity-50"
+                        className="w-full rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20 disabled:bg-[#F1F5F9] disabled:text-[#64748B]"
                       />
                     ) : field.type === "select" ? (
                       <select
@@ -399,7 +401,7 @@ export function CrudTable<T>({
                             [field.name]: e.target.value,
                           }))
                         }
-                        className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3 py-2 text-sm text-white focus:border-[#F8B91C] focus:outline-none disabled:opacity-50"
+                        className="w-full rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20 disabled:bg-[#F1F5F9] disabled:text-[#64748B]"
                       >
                         <option value="">-- Pilih --</option>
                         {(field.options ?? []).map((opt) => (
@@ -421,25 +423,25 @@ export function CrudTable<T>({
                             [field.name]: e.target.value,
                           }))
                         }
-                        className="w-full rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3 py-2 text-sm text-white focus:border-[#F8B91C] focus:outline-none disabled:opacity-50"
+                        className="w-full rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1568B8] focus:outline-none focus:ring-2 focus:ring-[#1568B8]/20 disabled:bg-[#F1F5F9] disabled:text-[#64748B]"
                       />
                     )}
                   </div>
                 );
               })}
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-white/[0.06]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E8F0]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-[10px] border border-white/10 px-4 py-2 text-sm font-medium text-[#A1A1B5] hover:text-white"
+                  className="rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-[#F8B91C] px-4 py-2 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-[#1568B8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F5298] disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   Simpan
@@ -454,11 +456,13 @@ export function CrudTable<T>({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#1D1D27] p-6 shadow-2xl space-y-4">
-            <h2 className="text-lg font-bold text-white">Konfirmasi Hapus</h2>
-            <p className="text-sm text-[#A1A1B5]">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl space-y-4">
+            <h2 className="text-lg font-bold text-[#0F172A]">
+              Konfirmasi Hapus
+            </h2>
+            <p className="text-sm text-[#475569]">
               Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak
               dapat dibatalkan.
             </p>
@@ -466,7 +470,7 @@ export function CrudTable<T>({
               <button
                 type="button"
                 onClick={() => setDeletingRow(null)}
-                className="rounded-[10px] border border-white/10 px-4 py-2 text-sm font-medium text-[#A1A1B5] hover:text-white"
+                className="rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
               >
                 Batal
               </button>
@@ -474,7 +478,7 @@ export function CrudTable<T>({
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={deleting}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#FF5C6C] px-4 py-2 text-sm font-bold text-white hover:opacity-90 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
               >
                 {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
                 Hapus

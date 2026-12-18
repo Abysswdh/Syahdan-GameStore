@@ -45,7 +45,7 @@ export function OrdersAdminClient({ rows }: { rows: AdminOrderRow[] }) {
           {
             key: "player",
             header: "Pemain",
-            render: (r) => <span className="font-semibold text-white">{r.username}</span>,
+            render: (r) => <span className="font-semibold text-[#0F172A]">{r.username}</span>,
           },
           {
             key: "date",
@@ -57,7 +57,7 @@ export function OrdersAdminClient({ rows }: { rows: AdminOrderRow[] }) {
             key: "total",
             header: "Total",
             render: (r) => (
-              <span className="font-semibold text-[#66c0f4]">
+              <span className="font-semibold text-[#1568B8]">
                 {formatRupiahAlways(r.total_amount)}
               </span>
             ),
@@ -66,7 +66,7 @@ export function OrdersAdminClient({ rows }: { rows: AdminOrderRow[] }) {
             key: "status",
             header: "Status",
             render: (r) => (
-              <span className="rounded-full bg-[#1b2838] border border-[#2a3f5a] px-2.5 py-0.5 text-xs font-semibold text-slate-200">
+              <span className="rounded-full bg-[#EFF6FF] border border-[#1568B8]/25 px-2.5 py-0.5 text-xs font-semibold text-[#1568B8]">
                 {r.order_status}
               </span>
             ),
@@ -77,7 +77,7 @@ export function OrdersAdminClient({ rows }: { rows: AdminOrderRow[] }) {
             type="button"
             onClick={() => setDetailOrder(row)}
             aria-label="Lihat detail pesanan"
-            className="rounded-lg border border-[#2a3f5a] bg-[#1b2838] p-1.5 text-slate-300 hover:border-[#66c0f4] hover:text-white"
+            className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#475569] hover:border-[#1568B8] hover:text-[#1568B8] transition-colors"
           >
             <Eye className="h-4 w-4" />
           </button>
@@ -120,62 +120,63 @@ export function OrdersAdminClient({ rows }: { rows: AdminOrderRow[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-[#2a3f5a] bg-[#131c2e] p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="text-lg font-bold text-[#0F172A]">
                 Detail Pesanan #{detailOrder.order_id}
               </h2>
               <button
                 type="button"
                 onClick={() => setDetailOrder(null)}
                 aria-label="Tutup"
-                className="text-slate-400 hover:text-white"
+                className="text-[#94A3B8] hover:text-[#0F172A]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="rounded-xl bg-[#0b1220] border border-[#2a3f5a] p-4 text-xs space-y-1.5">
-              <p className="text-slate-400">
-                Pemain: <strong className="text-white">{detailOrder.username}</strong>
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 text-xs space-y-1.5">
+              <p className="text-[#475569]">
+                Pemain:{" "}
+                <strong className="text-[#0F172A]">{detailOrder.username}</strong>
               </p>
-              <p className="text-slate-400">
+              <p className="text-[#475569]">
                 Pembayaran:{" "}
-                <strong className="text-white">
+                <strong className="text-[#0F172A]">
                   {detailOrder.payment
                     ? `${detailOrder.payment.payment_method} (${detailOrder.payment.payment_status})`
                     : "-"}
                 </strong>
               </p>
               {detailOrder.payment?.transaction_reference && (
-                <p className="text-slate-400">
+                <p className="text-[#475569]">
                   Ref:{" "}
-                  <span className="font-mono text-slate-200">
+                  <span className="font-mono text-[#0F172A]">
                     {detailOrder.payment.transaction_reference}
                   </span>
                 </p>
               )}
             </div>
 
-            <div className="divide-y divide-[#2a3f5a] max-h-60 overflow-y-auto">
+            <div className="divide-y divide-[#E2E8F0] max-h-60 overflow-y-auto">
               {detailOrder.items.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex justify-between py-2.5 text-sm text-slate-200"
+                  className="flex justify-between py-2.5 text-sm text-[#0F172A]"
                 >
                   <span>{item.game_name}</span>
-                  <span className="font-semibold text-[#66c0f4]">
+                  <span className="font-semibold text-[#1568B8]">
                     {formatRupiahAlways(item.price_at_purchase)}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="flex justify-between border-t border-[#2a3f5a] pt-3 text-base font-bold text-white">
+            <div className="flex justify-between border-t border-[#E2E8F0] pt-3 text-base font-bold text-[#0F172A]">
               <span>Total</span>
-              <span className="text-[#66c0f4]">
+              <span className="text-[#1568B8]">
                 {formatRupiahAlways(detailOrder.total_amount)}
               </span>
             </div>

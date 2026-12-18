@@ -40,14 +40,14 @@ export function PicturesAdminClient({ rows, games }: PicturesAdminClientProps) {
             <img
               src={r.picture_url}
               alt={r.game_name}
-              className="h-12 w-20 rounded object-cover border border-[#2a3f5a]"
+              className="h-12 w-20 rounded object-cover border border-[#E2E8F0]"
             />
           ),
         },
         {
           key: "game",
           header: "Game",
-          render: (r) => <span className="font-semibold text-white">{r.game_name}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.game_name}</span>,
         },
         { key: "type", header: "Tipe", render: (r) => r.picture_type },
         {
@@ -55,10 +55,10 @@ export function PicturesAdminClient({ rows, games }: PicturesAdminClientProps) {
           header: "Utama",
           render: (r) => (
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                 r.is_primary
-                  ? "bg-emerald-500/15 text-emerald-300"
-                  : "bg-slate-600/30 text-slate-400"
+                  ? "border-emerald-200 bg-emerald-50 text-[#059669]"
+                  : "border-[#E2E8F0] bg-[#F1F5F9] text-[#64748B]"
               }`}
             >
               {r.is_primary ? "Utama" : "Sekunder"}

@@ -38,8 +38,8 @@ export function GamesAdminClient({
       header: "Judul Game",
       render: (r) => (
         <div>
-          <p className="font-semibold text-white">{r.game_name}</p>
-          <p className="text-xs text-slate-400">
+          <p className="font-semibold text-[#0F172A]">{r.game_name}</p>
+          <p className="text-xs text-[#64748B]">
             {r.developer_name} &middot; {r.publisher_name}
           </p>
         </div>
@@ -49,7 +49,7 @@ export function GamesAdminClient({
       key: "genres",
       header: "Genre",
       render: (r) => (
-        <span className="text-xs text-slate-300">
+        <span className="text-xs text-[#475569]">
           {r.genre_names.length > 0 ? r.genre_names.join(", ") : "-"}
         </span>
       ),
@@ -58,7 +58,7 @@ export function GamesAdminClient({
       key: "price",
       header: "Harga",
       render: (r) => (
-        <span className="font-semibold text-[#66c0f4]">
+        <span className="font-semibold text-[#1568B8]">
           {formatRupiah(r.price)}
         </span>
       ),
@@ -73,10 +73,10 @@ export function GamesAdminClient({
       header: "Status",
       render: (r) => (
         <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+          className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
             r.is_active
-              ? "bg-emerald-500/15 text-emerald-300"
-              : "bg-slate-600/30 text-slate-400"
+              ? "border-emerald-200 bg-emerald-50 text-[#059669]"
+              : "border-[#E2E8F0] bg-[#F1F5F9] text-[#64748B]"
           }`}
         >
           {r.is_active ? "Aktif" : "Disembunyikan"}

@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { SplashScreen } from "@/components/ui/SplashScreen";
 import { AppShell } from "@/components/layout/AppShell";
 import { Footer } from "@/components/layout/Footer";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/queries/auth";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-});
-
 export const metadata: Metadata = {
-  title: "Syahdan Store — Marketplace Game Digital",
+  title: "Syahdan Game Store — Marketplace Game Digital",
   description:
     "Platform jual beli game digital modern dengan harga Rupiah.",
 };
@@ -45,8 +39,21 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="id" className={`dark ${poppins.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#14141B] text-white antialiased">
+    <html lang="id">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&display=swap"
+        />
+      </head>
+      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased">
+        <SplashScreen />
         <ToastProvider>
           <AppShell user={user} isAdmin={isAdmin} cartCount={cartCount}>
             {children}

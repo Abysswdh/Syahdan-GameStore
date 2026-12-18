@@ -37,7 +37,7 @@ export function CartsAdminClient({ rows }: { rows: AdminCartItemRow[] }) {
         {
           key: "player",
           header: "Pemain",
-          render: (r) => <span className="font-semibold text-white">{r.username}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.username}</span>,
         },
         { key: "game", header: "Game", render: (r) => r.game_name },
         {

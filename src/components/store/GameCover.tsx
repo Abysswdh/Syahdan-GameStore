@@ -18,7 +18,7 @@ export function GameCover({
 
   if (coverUrl && !imgError) {
     return (
-      <div className={`relative overflow-hidden bg-[#101016] ${className}`}>
+      <div className={`relative overflow-hidden bg-[#F1F5F9] ${className}`}>
         <img
           src={coverUrl}
           alt={title}
@@ -37,8 +37,8 @@ export function GameCover({
     <div
       className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${gradient} ${className}`}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_60%)]" />
-      <span className="relative select-none text-3xl font-extrabold tracking-wider text-white/85 drop-shadow">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_60%)]" />
+      <span className="relative select-none text-3xl font-extrabold tracking-wider text-white/90 drop-shadow">
         {initials}
       </span>
     </div>

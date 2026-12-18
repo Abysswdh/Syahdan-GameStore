@@ -47,7 +47,7 @@ export function UserRolesAdminClient({
           key: "user",
           header: "Username",
           render: (r) => (
-            <span className="font-semibold text-white">{r.username}</span>
+            <span className="font-semibold text-[#0F172A]">{r.username}</span>
           ),
         },
         {
@@ -55,10 +55,10 @@ export function UserRolesAdminClient({
           header: "Role",
           render: (r) => (
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase ${
                 r.role_name === "admin"
-                  ? "bg-[#F8B91C]/20 text-[#F8B91C]"
-                  : "bg-white/10 text-[#A1A1B5]"
+                  ? "border-[#1568B8]/25 bg-[#EFF6FF] text-[#1568B8]"
+                  : "border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]"
               }`}
             >
               {r.role_name}
@@ -69,7 +69,7 @@ export function UserRolesAdminClient({
           key: "assigned",
           header: "Ditetapkan Pada",
           render: (r) => (
-            <span className="text-xs text-[#A1A1B5]">
+            <span className="text-xs text-[#64748B]">
               {formatDateTime(r.assigned_at)}
             </span>
           ),

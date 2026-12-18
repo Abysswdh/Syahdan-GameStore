@@ -23,7 +23,7 @@ export function PublishersClient({ rows }: { rows: PublisherStatsView[] }) {
         {
           key: "name",
           header: "Nama Publisher",
-          render: (r) => <span className="font-semibold text-white">{r.publisher_name}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.publisher_name}</span>,
         },
         { key: "count", header: "Jumlah Game", render: (r) => r.game_count },
       ]}

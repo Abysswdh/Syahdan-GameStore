@@ -91,30 +91,30 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
     <div className="space-y-10">
       <Link
         href="/store"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#A1A1B5] hover:text-[#F8B91C] transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-[#1568B8] transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Kembali ke Katalog
       </Link>
 
       {/* Top Hero Banner */}
-      <div className="relative h-56 sm:h-72 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1D1D27]">
+      <div className="relative h-56 sm:h-72 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#0F172A] shadow-sm">
         <GameCover
           title={game.game_name}
           coverUrl={getBannerUrl(game)}
           className="absolute inset-0 h-full w-full"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#14141B] via-[#14141B]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/50 to-transparent" />
         <div className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8">
           {!game.is_active && (
-            <span className="mb-2 w-fit rounded-md bg-[#F8B91C]/20 border border-[#F8B91C]/40 px-2.5 py-0.5 text-xs font-semibold text-[#F8B91C]">
+            <span className="mb-2 w-fit rounded-md bg-[#F3931B] px-2.5 py-0.5 text-xs font-semibold text-white shadow-xs">
               Disembunyikan dari Toko
             </span>
           )}
-          <h1 className="text-2xl sm:text-4xl font-bold text-white">
+          <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
             {game.game_name}
           </h1>
-          <p className="mt-1 text-sm text-[#A1A1B5]">
+          <p className="mt-1 text-sm text-slate-200">
             {game.developer?.developer_name ?? "Developer"} &middot;{" "}
             {game.publisher?.publisher_name ?? "Publisher"}
           </p>
@@ -131,32 +131,32 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             pictures={game.pictures ?? []}
           />
 
-          <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-6 space-y-4">
-            <h2 className="text-lg font-bold text-white">Tentang Game Ini</h2>
-            <p className="text-sm text-[#A1A1B5] leading-relaxed whitespace-pre-line">
+          <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-6 space-y-4">
+            <h2 className="text-lg font-bold text-[#0F172A]">Tentang Game Ini</h2>
+            <p className="text-sm text-[#475569] leading-relaxed whitespace-pre-line">
               {game.description ||
                 "Tidak ada deskripsi tersedia untuk game ini."}
             </p>
           </div>
 
-          <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-6">
-            <h2 className="text-lg font-bold text-white mb-4">Informasi Game</h2>
+          <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-6">
+            <h2 className="text-lg font-bold text-[#0F172A] mb-4">Informasi Game</h2>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-3.5">
-                <dt className="flex items-center gap-2 text-xs text-[#6B6B80]">
-                  <Calendar className="h-3.5 w-3.5 text-[#F8B91C]" />
+              <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                <dt className="flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                  <Calendar className="h-3.5 w-3.5 text-[#1568B8]" />
                   Tanggal Rilis
                 </dt>
-                <dd className="mt-1 font-semibold text-white">
+                <dd className="mt-1 font-semibold text-[#0F172A]">
                   {formatDate(game.release_date)}
                 </dd>
               </div>
-              <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-3.5">
-                <dt className="flex items-center gap-2 text-xs text-[#6B6B80]">
-                  <Code2 className="h-3.5 w-3.5 text-[#F8B91C]" />
+              <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                <dt className="flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                  <Code2 className="h-3.5 w-3.5 text-[#1568B8]" />
                   Developer
                 </dt>
-                <dd className="mt-1 font-semibold text-[#F8B91C]">
+                <dd className="mt-1 font-semibold text-[#1568B8]">
                   {game.developer ? (
                     <Link
                       href={`/store?developer=${game.developer.developer_id}`}
@@ -169,12 +169,12 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
                   )}
                 </dd>
               </div>
-              <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-3.5">
-                <dt className="flex items-center gap-2 text-xs text-[#6B6B80]">
-                  <Building2 className="h-3.5 w-3.5 text-[#F8B91C]" />
+              <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                <dt className="flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                  <Building2 className="h-3.5 w-3.5 text-[#1568B8]" />
                   Publisher
                 </dt>
-                <dd className="mt-1 font-semibold text-[#F8B91C]">
+                <dd className="mt-1 font-semibold text-[#1568B8]">
                   {game.publisher ? (
                     <Link
                       href={`/store?publisher=${game.publisher.publisher_id}`}
@@ -187,21 +187,21 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
                   )}
                 </dd>
               </div>
-              <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-3.5">
-                <dt className="text-xs text-[#6B6B80]">Genre</dt>
+              <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                <dt className="text-xs font-medium text-[#64748B]">Genre</dt>
                 <dd className="mt-1.5 flex flex-wrap gap-1.5">
                   {game.genres && game.genres.length > 0 ? (
                     game.genres.map((g) => (
                       <Link
                         key={g.genre_id}
                         href={`/store?genre=${g.genre_id}`}
-                        className="rounded-full bg-[#1D1D27] border border-white/[0.06] px-2.5 py-0.5 text-xs text-[#A1A1B5] hover:border-[#F8B91C] hover:text-white"
+                        className="rounded-full bg-white border border-[#E2E8F0] px-2.5 py-0.5 text-xs font-medium text-[#475569] hover:border-[#1568B8] hover:bg-[#EFF6FF] hover:text-[#1568B8] transition-colors"
                       >
                         {g.genre_name}
                       </Link>
                     ))
                   ) : (
-                    <span className="text-white">-</span>
+                    <span className="text-[#0F172A]">-</span>
                   )}
                 </dd>
               </div>
@@ -218,8 +218,8 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
 
         {/* Right: Sticky Buy Box */}
         <aside className="lg:col-span-4 lg:sticky lg:top-20">
-          <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-5 space-y-5 shadow-xl">
-            <div className="aspect-[3/4] w-full overflow-hidden rounded-[12px] bg-[#101016]">
+          <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-5 space-y-5 shadow-sm">
+            <div className="aspect-[3/4] w-full overflow-hidden rounded-[12px] bg-[#F1F5F9]">
               <GameCover
                 title={game.game_name}
                 coverUrl={getCoverUrl(game)}
@@ -228,10 +228,10 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#A1A1B5]">Harga</span>
+              <span className="text-xs font-medium text-[#475569]">Harga</span>
               <span
                 className={`text-2xl font-bold ${
-                  game.price === 0 ? "text-[#3DDC97]" : "text-white"
+                  game.price === 0 ? "text-[#059669]" : "text-[#0F172A]"
                 }`}
               >
                 {formatRupiah(game.price)}
@@ -239,21 +239,21 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
             </div>
 
             {/* Rating Summary */}
-            <div className="rounded-[10px] bg-[#14141B] border border-white/[0.06] p-3.5 space-y-2">
+            <div className="rounded-[10px] bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="flex items-center gap-1.5 font-semibold text-white">
-                  <Star className="h-4 w-4 fill-[#F8B91C] text-[#F8B91C]" />
+                <span className="flex items-center gap-1.5 font-semibold text-[#0F172A]">
+                  <Star className="h-4 w-4 fill-[#F3931B] text-[#F3931B]" />
                   {starScore}
                 </span>
-                <span className="text-[#A1A1B5]">
+                <span className="text-[#475569]">
                   {reviewCount > 0
                     ? `${Math.round(ratingPct)}% positif (${reviewCount} ulasan)`
                     : "Belum ada ulasan"}
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-[#262633]">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                 <div
-                  className="h-full rounded-full bg-[#F8B91C]"
+                  className="h-full rounded-full bg-[#1568B8]"
                   style={{ width: `${reviewCount > 0 ? ratingPct : 0}%` }}
                 />
               </div>

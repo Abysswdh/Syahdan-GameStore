@@ -52,31 +52,31 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={toast.id}
             role="alert"
-            className={`pointer-events-auto flex items-start gap-3 rounded-[14px] border px-4 py-3 shadow-2xl backdrop-blur-md transition-all duration-150 ${
+            className={`pointer-events-auto flex items-start gap-3 rounded-[14px] border px-4 py-3 shadow-lg shadow-slate-900/10 backdrop-blur-md transition-all duration-150 bg-white/95 ${
               toast.type === "success"
-                ? "bg-[#1D1D27]/95 border-[#3DDC97]/40 text-white"
+                ? "border-emerald-200 text-[#0F172A]"
                 : toast.type === "error"
-                ? "bg-[#1D1D27]/95 border-[#FF5C6C]/40 text-white"
-                : "bg-[#1D1D27]/95 border-[#F8B91C]/40 text-white"
+                ? "border-red-200 text-[#0F172A]"
+                : "border-[#1568B8]/25 text-[#0F172A]"
             }`}
           >
             {toast.type === "success" && (
-              <CheckCircle2 className="h-5 w-5 text-[#3DDC97] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-5 w-5 text-[#059669] shrink-0 mt-0.5" />
             )}
             {toast.type === "error" && (
-              <AlertCircle className="h-5 w-5 text-[#FF5C6C] shrink-0 mt-0.5" />
+              <AlertCircle className="h-5 w-5 text-[#DC2626] shrink-0 mt-0.5" />
             )}
             {toast.type === "info" && (
-              <Info className="h-5 w-5 text-[#F8B91C] shrink-0 mt-0.5" />
+              <Info className="h-5 w-5 text-[#1568B8] shrink-0 mt-0.5" />
             )}
-            <p className="text-sm flex-1 leading-snug text-white">
+            <p className="text-sm flex-1 leading-snug text-[#0F172A] font-medium">
               {toast.message}
             </p>
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
               aria-label="Tutup notifikasi"
-              className="text-[#A1A1B5] hover:text-white shrink-0 focus:outline-none focus:ring-2 focus:ring-[#F8B91C] rounded"
+              className="text-[#94A3B8] hover:text-[#0F172A] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#1568B8] rounded"
             >
               <X className="h-4 w-4" />
             </button>

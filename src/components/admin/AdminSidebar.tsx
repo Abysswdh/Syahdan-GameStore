@@ -24,6 +24,7 @@ import {
   X,
   ArrowLeft,
 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const ADMIN_GROUPS = [
   {
@@ -73,17 +74,22 @@ export function AdminSidebar() {
 
   const navContent = (
     <div className="flex flex-col h-full">
-      <div className="px-4 py-4 border-b border-white/[0.06]">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#F8B91C]">
-          Panel Admin
-        </p>
-        <p className="text-sm font-semibold text-white mt-0.5">Syahdan Store</p>
+      <div className="flex items-center gap-3 px-4 py-4 border-b border-[#E2E8F0]">
+        <BrandLogo variant="icon-blue" heightClass="h-9" />
+        <div className="min-w-0">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#1568B8]">
+            Panel Admin
+          </p>
+          <p className="truncate text-sm font-bold text-[#0F172A]">
+            Syahdan Game Store
+          </p>
+        </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto p-3 space-y-5" aria-label="Menu Admin">
         {ADMIN_GROUPS.map((group) => (
           <div key={group.label} className="space-y-1">
-            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#6B6B80]">
+            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
               {group.label}
             </p>
             {group.items.map((item) => {
@@ -94,16 +100,20 @@ export function AdminSidebar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`relative flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`relative flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm transition-colors ${
                     active
-                      ? "bg-[#1D1D27] text-[#F8B91C]"
-                      : "text-[#A1A1B5] hover:bg-[#1D1D27]/60 hover:text-white"
+                      ? "bg-[#EFF6FF] font-semibold text-[#1568B8]"
+                      : "font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                   }`}
                 >
                   {active && (
-                    <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#F8B91C]" />
+                    <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#1568B8]" />
                   )}
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${
+                      active ? "text-[#1568B8]" : "text-[#64748B]"
+                    }`}
+                  />
                   {item.label}
                 </Link>
               );
@@ -112,10 +122,10 @@ export function AdminSidebar() {
         ))}
       </nav>
 
-      <div className="p-3 border-t border-white/[0.06]">
+      <div className="p-3 border-t border-[#E2E8F0]">
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-xs font-medium text-[#A1A1B5] hover:bg-[#1D1D27] hover:text-white"
+          className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-xs font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Kembali ke Toko
@@ -126,25 +136,28 @@ export function AdminSidebar() {
 
   return (
     <>
-      <div className="lg:hidden flex items-center justify-between border-b border-white/[0.06] bg-[#101016] px-4 py-3">
-        <span className="text-sm font-bold text-[#F8B91C]">Panel Admin</span>
+      <div className="lg:hidden flex items-center justify-between border-b border-[#E2E8F0] bg-white px-4 py-3">
+        <div className="flex items-center gap-2.5">
+          <BrandLogo variant="icon-blue" heightClass="h-7" />
+          <span className="text-sm font-bold text-[#1568B8]">Panel Admin</span>
+        </div>
         <button
           type="button"
           onClick={() => setOpen((p) => !p)}
           aria-label="Toggle menu admin"
-          className="rounded-[10px] border border-white/[0.06] bg-[#1D1D27] p-1.5 text-white"
+          className="rounded-[10px] border border-[#E2E8F0] bg-[#F1F5F9] p-1.5 text-[#0F172A]"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="lg:hidden border-b border-white/[0.06] bg-[#101016]">
+        <div className="lg:hidden border-b border-[#E2E8F0] bg-white">
           {navContent}
         </div>
       )}
 
-      <aside className="hidden lg:block w-60 shrink-0 border-r border-white/[0.06] bg-[#101016]">
+      <aside className="hidden lg:block w-60 shrink-0 border-r border-[#E2E8F0] bg-white">
         {navContent}
       </aside>
     </>

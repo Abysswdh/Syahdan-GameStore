@@ -28,7 +28,7 @@ export function GenresClient({ rows }: { rows: GenreRow[] }) {
         {
           key: "name",
           header: "Nama Genre",
-          render: (r) => <span className="font-semibold text-white">{r.genre_name}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.genre_name}</span>,
         },
         { key: "count", header: "Jumlah Game", render: (r) => r.game_count },
       ]}

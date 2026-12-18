@@ -73,17 +73,17 @@ export function WishlistClient({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-12 text-center">
-        <Heart className="mx-auto h-14 w-14 text-[#6B6B80]" />
-        <h2 className="mt-4 text-xl font-bold text-white">
+      <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-12 text-center shadow-xs">
+        <Heart className="mx-auto h-14 w-14 text-[#94A3B8]" />
+        <h2 className="mt-4 text-xl font-bold text-[#0F172A]">
           Wishlist Anda Kosong
         </h2>
-        <p className="mt-1 text-sm text-[#A1A1B5]">
+        <p className="mt-1 text-sm text-[#475569]">
           Simpan game yang ingin Anda beli nanti di sini.
         </p>
         <Link
           href="/store"
-          className="mt-6 inline-block rounded-[10px] bg-[#F8B91C] px-6 py-2.5 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors"
+          className="mt-6 inline-block rounded-[10px] bg-[#1568B8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors"
         >
           Jelajahi Toko
         </Link>
@@ -101,7 +101,7 @@ export function WishlistClient({
         return (
           <div
             key={game.game_id}
-            className="flex flex-col overflow-hidden rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-4 space-y-4"
+            className="flex flex-col overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white p-4 space-y-4 hover:border-[#CBD5E1] transition-colors"
           >
             <div className="flex items-start gap-3.5">
               <Link href={`/games/${game.game_id}`} className="shrink-0">
@@ -114,25 +114,25 @@ export function WishlistClient({
               <div className="min-w-0 flex-1">
                 <Link
                   href={`/games/${game.game_id}`}
-                  className="block truncate text-sm font-bold text-white hover:text-[#F8B91C]"
+                  className="block truncate text-sm font-bold text-[#0F172A] hover:text-[#1568B8] transition-colors"
                 >
                   {game.game_name}
                 </Link>
-                <p className="text-[11px] text-[#6B6B80] mt-0.5">
+                <p className="text-[11px] text-[#94A3B8] mt-0.5">
                   Ditambahkan {formatDate(entry.added_at)}
                 </p>
-                <p className="mt-2 text-sm font-bold text-[#F8B91C]">
+                <p className="mt-2 text-sm font-bold text-[#1568B8]">
                   {formatRupiah(game.price)}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-3 border-t border-white/[0.06] mt-auto">
+            <div className="flex items-center gap-2 pt-3 border-t border-[#E2E8F0] mt-auto">
               <button
                 type="button"
                 onClick={() => handleMoveToCart(game.game_id)}
                 disabled={isBusy}
-                className="flex-1 flex items-center justify-center gap-1.5 rounded-[10px] bg-[#F8B91C] px-3 py-2 text-xs font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-[10px] bg-[#1568B8] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F5298] transition-colors disabled:opacity-50"
               >
                 {isBusy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -146,7 +146,7 @@ export function WishlistClient({
                 onClick={() => handleRemove(game.game_id)}
                 disabled={isBusy}
                 aria-label={`Hapus ${game.game_name} dari wishlist`}
-                className="rounded-[10px] border border-[#FF5C6C]/30 bg-[#FF5C6C]/10 p-2 text-[#FF5C6C] hover:bg-[#FF5C6C]/20 transition-colors disabled:opacity-50"
+                className="rounded-[10px] border border-red-200 bg-red-50 p-2 text-[#DC2626] hover:bg-red-100 transition-colors disabled:opacity-50"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

@@ -82,11 +82,11 @@ export function SalesReportSection({ orders }: SalesReportSectionProps) {
   };
 
   return (
-    <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-6 space-y-4">
+    <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-6 space-y-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white">Laporan Penjualan</h2>
-          <p className="text-xs text-[#A1A1B5]">
+          <h2 className="text-lg font-bold text-[#0F172A]">Laporan Penjualan</h2>
+          <p className="text-xs text-[#475569]">
             Filter berdasarkan rentang tanggal dan ekspor ke CSV
           </p>
         </div>
@@ -97,20 +97,20 @@ export function SalesReportSection({ orders }: SalesReportSectionProps) {
             aria-label="Tanggal mulai"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3 py-1.5 text-sm text-white"
+            className="rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm text-[#0F172A] focus:border-[#1568B8] focus:outline-none"
           />
-          <span className="text-[#A1A1B5] text-sm">s/d</span>
+          <span className="text-[#475569] text-sm">s/d</span>
           <input
             type="date"
             aria-label="Tanggal akhir"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="rounded-[10px] border border-white/[0.06] bg-[#14141B] px-3 py-1.5 text-sm text-white"
+            className="rounded-[10px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm text-[#0F172A] focus:border-[#1568B8] focus:outline-none"
           />
           <button
             type="button"
             onClick={exportCsv}
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[#F8B91C] px-4 py-1.5 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#1568B8] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors"
           >
             <Download className="h-4 w-4" />
             Ekspor CSV
@@ -118,50 +118,51 @@ export function SalesReportSection({ orders }: SalesReportSectionProps) {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-6 text-sm text-[#A1A1B5]">
+      <div className="flex flex-wrap gap-6 text-sm text-[#475569]">
         <span>
-          Jumlah Pesanan: <strong className="text-white">{filtered.length}</strong>
+          Jumlah Pesanan:{" "}
+          <strong className="text-[#0F172A]">{filtered.length}</strong>
         </span>
         <span>
           Total Pendapatan (Paid):{" "}
-          <strong className="text-[#F8B91C]">
+          <strong className="text-[#1568B8]">
             {formatRupiahAlways(totalFilteredRevenue)}
           </strong>
         </span>
       </div>
 
-      <div className="overflow-x-auto max-h-72 overflow-y-auto rounded-[10px] border border-white/[0.06]">
+      <div className="overflow-x-auto max-h-72 overflow-y-auto rounded-[10px] border border-[#E2E8F0]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#101016] text-[#A1A1B5] uppercase sticky top-0">
+          <thead className="bg-[#F8FAFC] text-[#475569] uppercase sticky top-0 border-b border-[#E2E8F0]">
             <tr>
-              <th className="px-3 py-2.5">Order ID</th>
-              <th className="px-3 py-2.5">Tanggal</th>
-              <th className="px-3 py-2.5">Status</th>
-              <th className="px-3 py-2.5">Pembayaran</th>
-              <th className="px-3 py-2.5 text-right">Total</th>
+              <th className="px-3 py-2.5 font-semibold">Order ID</th>
+              <th className="px-3 py-2.5 font-semibold">Tanggal</th>
+              <th className="px-3 py-2.5 font-semibold">Status</th>
+              <th className="px-3 py-2.5 font-semibold">Pembayaran</th>
+              <th className="px-3 py-2.5 font-semibold text-right">Total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04]">
+          <tbody className="divide-y divide-[#E2E8F0]">
             {filtered.slice(0, 20).map((o) => (
-              <tr key={o.order_id} className="hover:bg-[#262633]">
-                <td className="px-3 py-2 font-semibold text-white">
+              <tr key={o.order_id} className="hover:bg-[#EFF6FF]/40">
+                <td className="px-3 py-2 font-semibold text-[#0F172A]">
                   #{o.order_id}
                 </td>
-                <td className="px-3 py-2 text-[#A1A1B5]">
+                <td className="px-3 py-2 text-[#475569]">
                   {formatDateTime(o.ordered_at)}
                 </td>
-                <td className="px-3 py-2 text-[#A1A1B5]">{o.order_status}</td>
-                <td className="px-3 py-2 text-[#A1A1B5]">
+                <td className="px-3 py-2 text-[#475569]">{o.order_status}</td>
+                <td className="px-3 py-2 text-[#475569]">
                   {o.payment_method} ({o.payment_status})
                 </td>
-                <td className="px-3 py-2 text-right font-semibold text-[#F8B91C]">
+                <td className="px-3 py-2 text-right font-semibold text-[#1568B8]">
                   {formatRupiahAlways(o.total_amount)}
                 </td>
               </tr>
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-[#A1A1B5]">
+                <td colSpan={5} className="px-3 py-6 text-center text-[#475569]">
                   Tidak ada transaksi pada rentang tanggal ini.
                 </td>
               </tr>

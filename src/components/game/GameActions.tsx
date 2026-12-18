@@ -107,13 +107,13 @@ export function GameActions({
   if (isOwned) {
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-2 rounded-[10px] border border-[#3DDC97]/40 bg-[#3DDC97]/15 px-4 py-3 text-sm font-semibold text-[#3DDC97]">
+        <div className="flex items-center gap-2 rounded-[10px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-[#059669]">
           <CheckCircle2 className="h-5 w-5 shrink-0" />
           Sudah dimiliki
         </div>
         <Link
           href="/library"
-          className="block w-full rounded-[10px] border border-white/10 bg-[#14141B] py-2.5 text-center text-sm font-semibold text-white hover:border-[#F8B91C] transition-colors"
+          className="block w-full rounded-[10px] border border-[#CBD5E1] bg-white py-2.5 text-center text-sm font-semibold text-[#0F172A] hover:border-[#1568B8] hover:text-[#1568B8] hover:bg-[#EFF6FF]/40 transition-colors"
         >
           Buka Library
         </Link>
@@ -126,7 +126,7 @@ export function GameActions({
       {inCart ? (
         <Link
           href="/cart"
-          className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#3DDC97] px-4 py-3 text-sm font-bold text-[#14141B] hover:opacity-90 transition-opacity"
+          className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#059669] px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
         >
           <ShoppingCart className="h-4 w-4" />
           Lihat di Keranjang
@@ -136,7 +136,7 @@ export function GameActions({
           type="button"
           onClick={handleAddToCart}
           disabled={loadingCart}
-          className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#F8B91C] px-4 py-3 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#1568B8] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors disabled:opacity-60 shadow-xs"
         >
           {loadingCart ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -153,14 +153,14 @@ export function GameActions({
         disabled={loadingWishlist}
         className={`flex w-full items-center justify-center gap-2 rounded-[10px] border px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60 ${
           inWishlist
-            ? "border-[#FF5C6C]/50 bg-[#FF5C6C]/15 text-[#FF5C6C] hover:bg-[#FF5C6C]/25"
-            : "border-white/10 bg-[#14141B] text-white hover:border-[#F8B91C]"
+            ? "border-red-200 bg-red-50 text-[#DC2626] hover:bg-red-100"
+            : "border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#1568B8] hover:text-[#1568B8] hover:bg-[#EFF6FF]/40"
         }`}
       >
         {loadingWishlist ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
-          <Heart className={`h-4 w-4 ${inWishlist ? "fill-[#FF5C6C] text-[#FF5C6C]" : ""}`} />
+          <Heart className={`h-4 w-4 ${inWishlist ? "fill-[#DC2626] text-[#DC2626]" : ""}`} />
         )}
         {inWishlist ? "Di Wishlist" : "Tambah ke Wishlist"}
       </button>

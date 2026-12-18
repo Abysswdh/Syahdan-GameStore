@@ -40,7 +40,7 @@ export function ReviewsAdminClient({ rows }: { rows: AdminReviewRow[] }) {
         {
           key: "player",
           header: "Pemain",
-          render: (r) => <span className="font-semibold text-white">{r.username}</span>,
+          render: (r) => <span className="font-semibold text-[#0F172A]">{r.username}</span>,
         },
         { key: "game", header: "Game", render: (r) => r.game_name },
         {
@@ -48,10 +48,10 @@ export function ReviewsAdminClient({ rows }: { rows: AdminReviewRow[] }) {
           header: "Rekomendasi",
           render: (r) => (
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                 r.is_recommended
-                  ? "bg-emerald-500/15 text-emerald-300"
-                  : "bg-rose-500/15 text-rose-300"
+                  ? "border-emerald-200 bg-emerald-50 text-[#059669]"
+                  : "border-red-200 bg-red-50 text-[#DC2626]"
               }`}
             >
               {r.is_recommended ? "Ya" : "Tidak"}
@@ -62,7 +62,7 @@ export function ReviewsAdminClient({ rows }: { rows: AdminReviewRow[] }) {
           key: "comment",
           header: "Komentar",
           render: (r) => (
-            <span className="line-clamp-2 max-w-xs text-xs text-slate-300">
+            <span className="line-clamp-2 max-w-xs text-xs text-[#475569]">
               {r.comment || "-"}
             </span>
           ),

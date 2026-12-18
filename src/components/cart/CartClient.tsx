@@ -85,17 +85,17 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-12 text-center">
-        <ShoppingBag className="mx-auto h-14 w-14 text-[#6B6B80]" />
-        <h2 className="mt-4 text-xl font-bold text-white">
+      <div className="rounded-[14px] border border-[#E2E8F0] bg-white p-12 text-center shadow-xs">
+        <ShoppingBag className="mx-auto h-14 w-14 text-[#94A3B8]" />
+        <h2 className="mt-4 text-xl font-bold text-[#0F172A]">
           Keranjang Belanja Kosong
         </h2>
-        <p className="mt-1 text-sm text-[#A1A1B5]">
+        <p className="mt-1 text-sm text-[#475569]">
           Jelajahi katalog toko dan tambahkan game favorit Anda ke keranjang.
         </p>
         <Link
           href="/store"
-          className="mt-6 inline-block rounded-[10px] bg-[#F8B91C] px-6 py-2.5 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors"
+          className="mt-6 inline-block rounded-[10px] bg-[#1568B8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors"
         >
           Jelajahi Toko
         </Link>
@@ -113,7 +113,7 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
           return (
             <div
               key={item.game_id}
-              className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-4 hover:border-white/15 transition-colors"
+              className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-[14px] border border-[#E2E8F0] bg-white p-4 hover:border-[#CBD5E1] transition-colors"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <Link href={`/games/${game.game_id}`} className="shrink-0">
@@ -126,14 +126,14 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
                 <div className="min-w-0">
                   <Link
                     href={`/games/${game.game_id}`}
-                    className="block truncate text-base font-bold text-white hover:text-[#F8B91C]"
+                    className="block truncate text-base font-bold text-[#0F172A] hover:text-[#1568B8] transition-colors"
                   >
                     {game.game_name}
                   </Link>
-                  <p className="text-xs text-[#A1A1B5] mt-0.5">
+                  <p className="text-xs text-[#475569] mt-0.5">
                     {game.developer?.developer_name ?? "Developer"}
                   </p>
-                  <p className="mt-1.5 text-sm font-bold text-[#F8B91C]">
+                  <p className="mt-1.5 text-sm font-bold text-[#1568B8]">
                     {formatRupiah(game.price)}
                   </p>
                 </div>
@@ -144,7 +144,7 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
                 onClick={() => handleRemove(game.game_id)}
                 disabled={removingId === game.game_id}
                 aria-label={`Hapus ${game.game_name} dari keranjang`}
-                className="flex items-center gap-1.5 rounded-[10px] border border-[#FF5C6C]/30 bg-[#FF5C6C]/10 px-3 py-1.5 text-xs font-medium text-[#FF5C6C] hover:bg-[#FF5C6C]/20 transition-colors disabled:opacity-50 self-end sm:self-center"
+                className="flex items-center gap-1.5 rounded-[10px] border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-[#DC2626] hover:bg-red-100 transition-colors disabled:opacity-50 self-end sm:self-center"
               >
                 {removingId === game.game_id ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -159,11 +159,15 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
       </div>
 
       {/* Checkout Summary */}
-      <aside className="lg:col-span-4 rounded-[14px] border border-white/[0.06] bg-[#1D1D27] p-6 space-y-6 lg:sticky lg:top-20">
-        <h2 className="text-lg font-bold text-white">Ringkasan Pembayaran</h2>
+      <aside className="lg:col-span-4 rounded-[14px] border border-[#E2E8F0] bg-white p-6 space-y-6 lg:sticky lg:top-20 shadow-xs">
+        <h2 className="text-lg font-bold text-[#0F172A]">
+          Ringkasan Pembayaran
+        </h2>
 
         <div className="space-y-2.5">
-          <p className="text-xs font-medium text-[#A1A1B5]">Metode Pembayaran</p>
+          <p className="text-xs font-semibold text-[#475569]">
+            Metode Pembayaran
+          </p>
           <div className="space-y-2">
             {PAYMENT_METHODS.map((method) => {
               const Icon = method.icon;
@@ -175,20 +179,20 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
                   onClick={() => setPaymentMethod(method.value)}
                   className={`flex w-full items-center gap-3 rounded-[10px] border p-3 text-left transition-colors ${
                     selected
-                      ? "border-[#F8B91C] bg-[#262633]"
-                      : "border-white/[0.06] bg-[#14141B] hover:border-white/20"
+                      ? "border-[#1568B8] bg-[#EFF6FF]"
+                      : "border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1] hover:bg-white"
                   }`}
                 >
                   <Icon
                     className={`h-5 w-5 shrink-0 ${
-                      selected ? "text-[#F8B91C]" : "text-[#A1A1B5]"
+                      selected ? "text-[#1568B8]" : "text-[#64748B]"
                     }`}
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white">
+                    <p className="text-sm font-semibold text-[#0F172A]">
                       {method.label}
                     </p>
-                    <p className="text-xs text-[#6B6B80] truncate">
+                    <p className="text-xs text-[#64748B] truncate">
                       {method.desc}
                     </p>
                   </div>
@@ -198,14 +202,16 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
           </div>
         </div>
 
-        <div className="border-t border-white/[0.06] pt-4 space-y-2 text-sm">
-          <div className="flex justify-between text-[#A1A1B5]">
+        <div className="border-t border-[#E2E8F0] pt-4 space-y-2 text-sm">
+          <div className="flex justify-between text-[#475569]">
             <span>Jumlah Game</span>
-            <span>{items.length} item</span>
+            <span className="font-medium text-[#0F172A]">
+              {items.length} item
+            </span>
           </div>
-          <div className="flex justify-between text-lg font-bold text-white pt-1">
+          <div className="flex justify-between text-lg font-bold text-[#0F172A] pt-1">
             <span>Total</span>
-            <span className="text-[#F8B91C]">
+            <span className="text-[#1568B8]">
               {formatRupiahAlways(totalAmount)}
             </span>
           </div>
@@ -215,7 +221,7 @@ export function CartClient({ cartId, initialItems }: CartClientProps) {
           type="button"
           onClick={handleCheckout}
           disabled={checkingOut}
-          className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#F8B91C] py-3 text-sm font-bold text-[#14141B] hover:bg-[#FFC93D] transition-colors shadow-lg shadow-[#F8B91C]/15 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#1568B8] py-3 text-sm font-semibold text-white hover:bg-[#0F5298] transition-colors shadow-xs disabled:opacity-60"
         >
           {checkingOut && <Loader2 className="h-4 w-4 animate-spin" />}
           {checkingOut ? "Memproses Checkout..." : "Checkout"}

@@ -24,7 +24,7 @@ export function GameGallery({
 
   if (displayList.length === 0) {
     return (
-      <div className="overflow-hidden rounded-[14px] border border-white/[0.06] bg-[#1D1D27]">
+      <div className="overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white">
         <GameCover
           title={title}
           coverUrl={fallbackCoverUrl}
@@ -38,7 +38,7 @@ export function GameGallery({
 
   return (
     <div className="space-y-3">
-      <div className="group relative overflow-hidden rounded-[14px] border border-white/[0.06] bg-[#1D1D27]">
+      <div className="group relative overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white">
         <GameCover
           title={title}
           coverUrl={active.picture_url}
@@ -48,7 +48,7 @@ export function GameGallery({
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label="Perbesar gambar"
-          className="absolute right-3 top-3 flex items-center gap-1.5 rounded-lg bg-black/65 px-3 py-1.5 text-xs font-medium text-white opacity-90 hover:bg-black/85 hover:text-[#F8B91C] transition-colors"
+          className="absolute right-3 top-3 flex items-center gap-1.5 rounded-lg bg-[#0F172A]/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-xs hover:bg-[#1568B8] transition-colors"
         >
           <Expand className="h-3.5 w-3.5" />
           Perbesar
@@ -65,8 +65,8 @@ export function GameGallery({
               aria-label={`Lihat gambar ${idx + 1}`}
               className={`relative h-16 w-28 shrink-0 overflow-hidden rounded-[10px] border-2 transition-all ${
                 idx === selectedIdx
-                  ? "border-[#F8B91C]"
-                  : "border-white/[0.06] opacity-65 hover:opacity-100"
+                  ? "border-[#1568B8] ring-2 ring-[#1568B8]/20"
+                  : "border-[#E2E8F0] opacity-75 hover:opacity-100"
               }`}
             >
               <img
@@ -86,13 +86,13 @@ export function GameGallery({
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
         >
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Tutup lightbox"
-            className="absolute right-5 top-5 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            className="absolute right-5 top-5 rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
           >
             <X className="h-6 w-6" />
           </button>

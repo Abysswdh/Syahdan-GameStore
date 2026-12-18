@@ -25,7 +25,7 @@ export function RolesAdminClient({ rows }: { rows: Role[] }) {
           key: "name",
           header: "Nama Role",
           render: (r) => (
-            <span className="rounded-full bg-[#F8B91C]/15 px-3 py-0.5 text-xs font-semibold uppercase text-[#F8B91C]">
+            <span className="rounded-full bg-[#EFF6FF] border border-[#1568B8]/25 px-3 py-0.5 text-xs font-semibold uppercase text-[#1568B8]">
               {r.role_name}
             </span>
           ),

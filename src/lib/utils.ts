@@ -43,12 +43,12 @@ export function getInitials(title: string): string {
 }
 
 const GRADIENTS = [
-  "from-amber-600/80 via-slate-800 to-[#14141B]",
-  "from-indigo-600/80 via-slate-800 to-[#14141B]",
-  "from-emerald-600/80 via-slate-800 to-[#14141B]",
-  "from-violet-600/80 via-slate-800 to-[#14141B]",
-  "from-rose-600/80 via-slate-800 to-[#14141B]",
-  "from-sky-600/80 via-slate-800 to-[#14141B]",
+  "from-[#1568B8] via-[#0090D1] to-[#0F5298]",
+  "from-sky-600 via-[#1568B8] to-slate-800",
+  "from-indigo-600 via-blue-700 to-slate-900",
+  "from-cyan-600 via-[#0090D1] to-[#1568B8]",
+  "from-slate-700 via-slate-800 to-[#0F172A]",
+  "from-blue-600 via-indigo-700 to-slate-800",
 ];
 
 export function getGradientForTitle(title: string): string {
